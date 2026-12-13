@@ -7,6 +7,10 @@
   },
   "servers": [
     {
+      "url": "https://driedsandwich.github.io/school-roundtrip/api/v1",
+      "description": "公開 API"
+    },
+    {
       "url": "./api/v1",
       "description": "openapi.json からの相対パス"
     }
@@ -1042,7 +1046,8 @@
                       {
                         "type": "null"
                       }
-                    ]
+                    ],
+                    "description": "帰りに乗れる直通便がない学校数。指定日に直通便がない学校も含む。朝の結果とは別集計。時刻表の有効期間外は null。"
                   }
                 },
                 "required": [

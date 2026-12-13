@@ -1,6 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { compareSchools, createDataset } from '../site/assets/compare.js';
 
+export function returnReasons(comparison) {
+  const counts = {};
+  for (const { return: leg } of comparison.results) {
+    if (leg.reason) counts[leg.reason.code] = (counts[leg.reason.code] ?? 0) + 1;
+  }
+  return counts;
+}
+
 export async function figureData() {
   const dataset = createDataset(JSON.parse(await readFile(new URL('../data/processed/dataset.json', import.meta.url), 'utf8')));
   const comparison = compareSchools(dataset);

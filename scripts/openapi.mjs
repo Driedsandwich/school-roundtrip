@@ -98,7 +98,7 @@ export async function writeOpenApi(path, data, defaults) {
       service_day: ref('ServiceDay'),
       results: array(ref('SchoolResult')),
       summary: obj({ school_count: int, outbound_count: nullable(int), roundtrip_count: nullable(int),
-        no_return_count: nullable(int) }),
+        no_return_count: { ...nullable(int), description: '帰りに乗れる直通便がない学校数。指定日に直通便がない学校も含む。朝の結果とは別集計。時刻表の有効期間外は null。' } }),
     }),
     Catalog: envelope({
       endpoints: obj({
@@ -124,7 +124,10 @@ export async function writeOpenApi(path, data, defaults) {
       version: '1.0.0',
       description: '永井バスの直通便と校地までの徒歩推計。静的 GET 専用。既定比較の日付・時刻の変更はブラウザー画面か MCP で行う。',
     },
-    servers: [{ url: './api/v1', description: 'openapi.json からの相対パス' }],
+    servers: [
+      { url: 'https://driedsandwich.github.io/school-roundtrip/api/v1', description: '公開 API' },
+      { url: './api/v1', description: 'openapi.json からの相対パス' },
+    ],
     paths: {
       '/index.json': get('APIと標柱別ファイルの一覧', 'Catalog'),
       '/schools.json': get('高校と最寄りの標柱', 'Schools'),

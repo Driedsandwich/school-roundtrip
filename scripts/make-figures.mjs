@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { figureData } from './figure-data.mjs';
+import { figureData, returnReasons } from './figure-data.mjs';
 import { toSeconds } from '../packages/transit-core/dist/time.js';
 
 const { dataset, comparison, series } = await figureData();
@@ -7,12 +7,12 @@ const { origin, conditions, summary, data_version } = comparison;
 const paper = '#ffffff';
 const bg = '#f3f7f7';
 const ink = '#143638';
-const muted = '#4d6667';
-const accent = '#126a74';
+const muted = '#375557';
+const accent = '#09636b';
 const deep = '#114e52';
 const soft = '#e5f2f1';
 const line = '#cbdcdb';
-const track = '#9fbebd';
+const track = '#508084';
 const font = 'Noto Sans JP, Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, sans-serif';
 const source = `永井運輸 GTFS-JP / 国土交通省 国土数値情報 P29（CC BY 4.0、加工）　GTFS SHA-256 ${data_version.gtfs.sha256_prefix}`;
 const assumption = `直通便のみ。校地の点までの参考徒歩は直線距離 × ${conditions.walk_factor} ÷（${conditions.walk_speed_m_min} m/分）。門位置は未確認。`;
@@ -41,6 +41,7 @@ const rect = (x, y, width, height, color, radius = 0) =>
 const hhmm = time => time.time.replace(/:00$/, '');
 const shortClock = seconds => `${String(Math.floor(seconds / 3600)).padStart(2, '0')}:00`;
 const originLabel = `${origin.stop_name} ${origin.description}`;
+const baselineReasons = returnReasons(comparison);
 
 function timeline() {
   const title = '10校の一日の時刻線';
@@ -61,10 +62,10 @@ function timeline() {
   const parts = [
     text(38, 55, title, { size: 34, weight: 800 }),
     text(39, 87, `${originLabel}　${conditions.date}　始業 ${conditions.school_start} ／ 部活終了 ${conditions.club_end}`, { fill: muted }),
-    rect(971, 29, 271, 44, soft, 8),
-    text(1106, 58, `往復 ${summary.roundtrip_count}校　帰りの便なし ${summary.no_return_count}校`, { anchor: 'middle', weight: 750, fill: deep }),
+    rect(907, 29, 335, 44, soft, 8),
+    text(1074, 58, `朝・帰りとも乗れる ${summary.roundtrip_count}校　帰り便なし ${summary.no_return_count}校`, { anchor: 'middle', size: 16, weight: 750, fill: deep }),
     text(38, 157, '学校', { fill: muted, size: 15, weight: 700 }),
-    text(955, 157, '朝の発車 → 帰りの到着・理由', { fill: muted, size: 15, weight: 700 }),
+    text(955, 157, '朝の発車 → 家側の停留所着／理由', { fill: muted, size: 15, weight: 700 }),
   ];
   rows.forEach((_, i) => {
     if (i % 2 === 0) parts.push(rect(26, rowTop + i * rowHeight, 1228, rowHeight, bg, 5));
@@ -103,32 +104,34 @@ function timeline() {
     parts.push(text(955, y + (back ? 6 : 1), status, { size: 17, weight: 700, fill: back ? ink : deep }));
     if (!back) {
       const detail = row.return.earlier_last ? `この日の最終便 ${hhmm(row.return.earlier_last.board)}発` : 'この停留所間に直通便なし';
-      parts.push(text(955, y + 18, detail, { size: 12, fill: muted }));
+      parts.push(text(955, y + 18, detail, { size: 14, fill: muted }));
     }
   });
 
   parts.push(
     rule(39, 746, 66, 746, accent, 6), text(76, 751, '最初に乗れる帰り便', { size: 15 }),
     rule(306, 746, 333, 746, accent, 2, '6 5'), text(343, 751, '帰りの便なし', { size: 15 }),
-    text(39, 786, assumption, { size: 15, fill: muted }),
-    text(39, 810, source, { size: 15, fill: muted }),
+    text(39, 780, `帰り便なしの内訳　区間に直通便なし ${baselineReasons.no_trip_serves_stops ?? 0}校 ／ 部活終了＋徒歩で乗れる直通便なし ${baselineReasons.no_trip_matches_time ?? 0}校`, { size: 15 }),
+    text(39, 806, assumption, { size: 15, fill: muted }),
+    text(39, 830, source, { size: 15, fill: muted }),
   );
-  return svg(1280, 836, title, '横軸に時刻、縦軸に高校10校。行きの便と最初の帰り便を印で示す。破線の行は帰り便なし。', parts);
+  return svg(1280, 856, title, '横軸に時刻、縦軸に高校10校。行きの便と最初の帰り便を印で示す。破線の行は帰り便なし。区間に直通便がない学校も含む。', parts);
 }
 
 function curve() {
-  const title = '部活が遅くなると、帰りの便がなくなる高校は何校か';
+  const title = '部活終了時刻ごとに、帰りの直通便に乗れない高校は何校か';
   const left = 106;
   const right = 1050;
-  const top = 166;
-  const bottom = 482;
+  const top = 188;
+  const bottom = 504;
   const max = summary.school_count;
   const x = i => Math.round((left + i * (right - left) / (series.length - 1)) * 10) / 10;
   const y = count => Math.round((bottom - count * (bottom - top) / max) * 10) / 10;
   const parts = [
     text(38, 55, title, { size: 29, weight: 800 }),
     text(39, 86, `${originLabel}　${conditions.date}　始業 ${conditions.school_start}　対象 ${max}校`, { fill: muted }),
-    text(106, 130, '帰りの便なし（校）', { size: 17, weight: 750, fill: deep }),
+    text(39, 116, '区間に直通便がない学校と、直通便はあっても部活終了後に徒歩を含めると乗れない学校の合計。', { size: 16 }),
+    text(106, 151, '帰りに乗れる直通便なし（校）', { size: 17, weight: 750, fill: deep }),
   ];
   for (let count = 0; count <= max; count += 2) {
     parts.push(rule(left, y(count), right, y(count), count ? line : track),
@@ -160,11 +163,11 @@ function curve() {
   const step = (toSeconds(series[1].club_end) - toSeconds(first)) / 60;
   parts.push(
     text(right, bottom + 56, `部活終了　${first}〜${last}、${step}分きざみ`, { anchor: 'end', size: 16, fill: muted }),
-    text(39, 584, '朝の便の有無とは別に、部活後の直通便がない学校を数えています。', { size: 16, fill: ink }),
-    text(39, 611, assumption, { size: 15, fill: muted }),
-    text(39, 635, source, { size: 15, fill: muted }),
+    text(39, 606, '朝の便の有無とは別に集計しています。', { size: 16 }),
+    text(39, 633, assumption, { size: 15, fill: muted }),
+    text(39, 657, source, { size: 15, fill: muted }),
   );
-  return svg(1140, 662, title, '部活の終了時刻を15分ずつ遅くしたとき、帰りの便がない学校の数を表す折れ線。', parts);
+  return svg(1140, 684, title, '部活終了時刻ごとに、帰りの直通便に乗れない学校の総数。指定日に区間の直通便がない学校を含む。', parts);
 }
 
 const directory = new URL('../submission/figures/', import.meta.url);

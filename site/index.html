@@ -18,71 +18,80 @@
       <div class="identity">
         <img class="brand-icon" src="./assets/icon.svg" width="48" height="48" alt="">
         <div>
-          <p class="place">群馬県 前橋・玉村 <span>｜</span> 永井バス</p>
+          <p class="place">群馬県 前橋・玉村の永井バス</p>
           <h1>通える高校・帰れる放課後</h1>
         </div>
       </div>
-      <p class="intro">家の近くの停留所から、始業に間に合う朝の便と、部活のあとに乗れる帰りの便を比べます。</p>
-      <p class="source-line">出典　永井運輸 GTFS-JP・国土交通省 国土数値情報 P29 <span>（CC BY 4.0、加工）</span></p>
+      <p class="intro">家の近くから、朝と部活後の直通便を比較。</p>
     </div>
   </header>
 
   <main class="wrap main">
-    <div class="start-tip"><span aria-hidden="true">↳</span><p>まず条件の<strong>「部活終了」</strong>を変えて、帰りの便を比べてみよう。</p></div>
     <div class="workspace">
-      <aside class="conditions" aria-labelledby="conditions-title">
-        <div class="conditions-head">
-          <h2 id="conditions-title">条件</h2>
-          <button type="button" class="reset" id="reset" disabled>既定に戻す</button>
-        </div>
-        <div class="stop-fields">
-          <label class="label" for="stop">家の近くの停留所</label>
-          <div class="stop-search">
-            <input id="stop-search" type="search" aria-label="停留所名の一部で絞り込む" placeholder="停留所名で絞り込む" autocomplete="off" disabled>
-          </div>
-          <select id="stop" aria-describedby="stop-hint" disabled>
-            <option value="">データを読み込み中</option>
-          </select>
-          <p class="search-status" id="stop-hint" aria-live="polite"></p>
-        </div>
-        <div class="date-field">
-          <label for="service-date">日付</label>
-          <input id="service-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD"
-            aria-label="日付（年4桁・月2桁・日2桁）" autocomplete="off" disabled>
-        </div>
-        <div class="time-fields">
+      <aside class="conditions" aria-label="通学条件">
+        <div class="conditions-compact">
           <div>
-            <label for="school-start">始業</label>
-            <input id="school-start" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM"
-              aria-label="始業（学校に着いていたい時刻、24時間表記）" autocomplete="off" disabled>
+            <p>朝に乗る停留所 <strong id="compact-stop"></strong></p>
+            <p id="compact-times"></p>
           </div>
-          <div>
-            <label class="club-label" for="club-end">部活終了</label>
-            <input id="club-end" class="club-input" type="text" inputmode="numeric" maxlength="5"
-              placeholder="HH:MM" aria-label="部活終了（24時間表記）" autocomplete="off" disabled>
-          </div>
+          <button type="button" class="edit-conditions" id="edit-conditions" aria-controls="condition-fields" aria-expanded="false" disabled>条件変更</button>
         </div>
-        <details class="walk-settings">
-          <summary>
-            <span><strong>徒歩の推計</strong><small id="walk-values"></small></span>
-          </summary>
-          <p>校地の点までの直線距離 × 係数 ÷ 速さ。学校の門の位置は未確認です。</p>
-          <div class="walk-fields">
-            <label for="walk-factor">係数
-              <input id="walk-factor" type="number" inputmode="decimal" min="1" max="5" step="any" disabled>
-            </label>
-            <label for="walk-speed">速さ（m/分）
-              <input id="walk-speed" type="number" inputmode="decimal" min="10" max="200" step="any" disabled>
-            </label>
+        <div class="condition-fields" id="condition-fields">
+          <div class="conditions-head">
+            <h2>通学条件</h2>
+            <button type="button" class="reset" id="reset" disabled>初期条件に戻す</button>
           </div>
-        </details>
-        <p class="side-note">直通だけ・乗り換えなし。帰りは同じ名前の近くの標柱も使います。</p>
+          <div class="stop-fields">
+            <label class="label" for="stop">家の近くの停留所</label>
+            <div class="stop-search">
+              <input id="stop-search" type="search" aria-label="停留所名の一部で絞り込む" placeholder="停留所名で絞り込む" autocomplete="off" disabled>
+            </div>
+            <select id="stop" aria-describedby="selected-stop stop-hint" disabled>
+              <option value="">データを読み込み中</option>
+            </select>
+            <p class="selected-stop" id="selected-stop"></p>
+            <p class="stop-location" id="stop-location"></p>
+            <p class="search-status" id="stop-hint" aria-live="polite"></p>
+          </div>
+          <div class="date-field">
+            <label for="service-date">日付</label>
+            <input id="service-date" type="text" inputmode="numeric" maxlength="10" placeholder="YYYY-MM-DD"
+              aria-label="日付（年4桁・月2桁・日2桁）" autocomplete="off" disabled>
+          </div>
+          <div class="time-fields">
+            <div>
+              <label for="school-start">始業</label>
+              <input id="school-start" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM"
+                aria-label="始業（学校に着いていたい時刻、24時間表記）" autocomplete="off" disabled>
+            </div>
+            <div>
+              <label class="club-label" for="club-end">部活終了</label>
+              <input id="club-end" class="club-input" type="text" inputmode="numeric" maxlength="5"
+                placeholder="HH:MM" aria-label="部活終了（24時間表記）" autocomplete="off" disabled>
+            </div>
+          </div>
+          <details class="walk-settings">
+            <summary>
+              <span><strong>停留所〜校地の徒歩推計</strong><small id="walk-values"></small></span>
+            </summary>
+            <p>直線距離に「距離の倍率」をかけて、道の遠回りを見込みます。その距離を歩く速さで割って、徒歩時間を見積もります。校門の位置は未確認です。</p>
+            <div class="walk-fields">
+              <label for="walk-factor">距離の倍率
+                <input id="walk-factor" type="number" inputmode="decimal" min="1" max="5" step="any" disabled>
+              </label>
+              <label for="walk-speed">速さ（m/分）
+                <input id="walk-speed" type="number" inputmode="decimal" min="10" max="200" step="any" disabled>
+              </label>
+            </div>
+          </details>
+          <p class="side-note">乗り換えなし。帰りは近くの同名の停留所でも降りられます。</p>
+        </div>
       </aside>
 
       <section class="results" aria-labelledby="results-title">
         <div class="results-head">
           <div>
-            <h2 id="results-title">一日の時刻線</h2>
+            <h2 id="results-title">高校ごとの時刻線</h2>
             <p class="context" id="context"></p>
           </div>
           <div class="summary" id="summary" aria-live="polite" aria-atomic="true">
@@ -90,17 +99,18 @@
           </div>
         </div>
         <p id="error" class="message" role="status" hidden></p>
-        <div class="stages">
-          <span>朝</span><span>授業</span><span>部活</span><span>帰宅</span>
-          <span class="schematic">時刻線は模式図</span>
+        <div class="legend">
+          <p><span><strong>朝の余裕</strong>は校地着から始業まで。</span> <span><strong>待ち</strong>は停留所着から発車まで。</span></p>
+          <p>学校側の徒歩は直線距離で推計（校門未確認）。</p>
         </div>
         <div class="school-list" id="schools" aria-busy="true"></div>
         <noscript><p class="message">この画面で比較するには、ブラウザーの JavaScript を有効にしてください。</p></noscript>
-        <p class="legend">余裕は始業まで、待ちは標柱に着いてから発車まで。帰宅の札は家の近くの停留所に着く時刻です。</p>
+        <p class="result-note">時刻線の間隔は模式図です。家側の停留所から自宅までの徒歩は計算の対象外です。</p>
       </section>
     </div>
 
     <footer class="footer" id="sources">
+      <p class="source-line">出典　永井運輸 GTFS-JP・国土交通省 国土数値情報 P29（CC BY 4.0、加工）</p>
       <details>
         <summary><strong>データと計算の根拠</strong></summary>
         <div class="footer-body">

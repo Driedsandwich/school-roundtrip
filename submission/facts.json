@@ -57,7 +57,12 @@
       "home_side_walk_min": 0,
       "boarding_buffer_min": 0,
       "return_extremes_by": "school-side boarding time"
-    }
+    },
+    "no_return_pair_reasons": {
+      "no_trip_serves_stops": 3367,
+      "no_trip_matches_time": 28
+    },
+    "no_return_count_definition": "指定日に帰りの直通便に乗れない標柱と高校の組数。朝便の有無とは別に数える。"
   },
   "feed_period": {
     "start": "2026-10-01",
@@ -112,6 +117,9 @@
       "outbound_count": 2,
       "roundtrip_count": 2,
       "no_return_count": 2
+    },
+    "baseline_no_return_reasons": {
+      "no_trip_serves_stops": 2
     },
     "school_id": "D110210000610",
     "weekday_service_ids": [
@@ -186,6 +194,11 @@
       }
     ]
   },
+  "headline_candidates": [
+    "10校中2校。前橋駅北口6番のりば・2026-12-01・始業08:30・部活終了18:00で、朝と帰りの両方に直通便が使える高校数。",
+    "2校 → 4校。同じ停留所・同じ日で部活終了を18:00から19:00に変えたとき、帰りに乗れる直通便がない高校数。区間に直通便がない高校を含む。",
+    "4,010組中3,395組。全標柱と全高校の組み合わせで、既定条件の帰りに乗れる直通便がない組数。区間に直通便なし3,367組、直通便はあるが部活終了＋徒歩で乗れない28組。"
+  ],
   "checks": {
     "npm_test_command": "npm test",
     "tests_total": 52,
@@ -194,9 +207,9 @@
     "tests_skipped": 0,
     "tsc_command": "npx tsc --noEmit",
     "tsc_errors": 0,
-    "site_bytes": 11666993,
+    "site_bytes": 11669654,
     "processed_bytes": 737112,
-    "distributed_bytes": 12404105,
+    "distributed_bytes": 12406766,
     "api_files": 405,
     "mcp_tools": 3,
     "mcp_tool_names": [

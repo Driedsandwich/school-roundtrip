@@ -49,7 +49,11 @@ describe('ブラウザーと静的 API', () => {
   it('OpenAPIは公開した5パスのGETを記述し、加工済みの配布量は20MB以内', () => {
     const openapi = read('site/openapi.json');
     expect(openapi.openapi).toBe('3.1.0');
-    expect(openapi.servers[0].url).toBe('./api/v1');
+    const publishedDocument = 'https://driedsandwich.github.io/school-roundtrip/openapi.json';
+    expect(openapi.servers.map(server => server.url)).toEqual([
+      'https://driedsandwich.github.io/school-roundtrip/api/v1', './api/v1',
+    ]);
+    expect(new URL(openapi.servers[1].url, publishedDocument).href).toBe(openapi.servers[0].url);
     expect(Object.keys(openapi.paths)).toHaveLength(5);
     expect(Object.values(openapi.paths).every(path => Object.keys(path).join() === 'get')).toBe(true);
     function sumDirectory(dir) {

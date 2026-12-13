@@ -119,7 +119,7 @@ roundTrip(feed, {
 
 ## 伊賀の 2 つのデータでの結果（2026-11-11 水曜・実際に出た物）
 
-`test/integration/iga.test.ts` を流した結果。全部の値は `test/integration/output/iga-results.json` にある。
+`test/integration/iga.test.ts` を流した結果。再実行時は全項目を `test/integration/output/iga-results.json` に書き出す。
 
 | データ | feed_version | 停留所 | 路線 | 便 | stop_times | calendar | calendar_dates | 2026-11-11 に走る service_id |
 |---|---|---|---|---|---|---|---|---|

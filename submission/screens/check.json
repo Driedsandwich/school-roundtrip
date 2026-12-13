@@ -10,7 +10,7 @@
   },
   "after": {
     "club_end": "19:00",
-    "detail_school_id": "D110210000610"
+    "checked_detail_school_id": "D110210000610"
   },
   "viewports": [
     {
@@ -20,32 +20,60 @@
       },
       "initial": {
         "png": "1440-initial.png",
+        "visible_school_timelines": 4,
+        "visible_return_panels": 4,
         "viewport_width_px": 1440,
         "document_client_width_px": 1440,
         "document_scroll_width_px": 1440,
         "body_scroll_width_px": 1440,
         "overflow_px": 0,
         "smallest_target_height_px": 44,
-        "smallest_target_width_px": 65
+        "smallest_target_width_px": 68
       },
       "after_club_end": {
         "png": "1440-after-club-end.png",
+        "visible_school_timelines": 4,
+        "visible_return_panels": 4,
         "viewport_width_px": 1440,
         "document_client_width_px": 1440,
         "document_scroll_width_px": 1440,
         "body_scroll_width_px": 1440,
         "overflow_px": 0,
         "smallest_target_height_px": 44,
-        "smallest_target_width_px": 65
+        "smallest_target_width_px": 68
+      },
+      "expanded_school_details": {
+        "visible_school_timelines": 3,
+        "visible_return_panels": 3,
+        "viewport_width_px": 1440,
+        "document_client_width_px": 1440,
+        "document_scroll_width_px": 1440,
+        "body_scroll_width_px": 1440,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 63
       },
       "expanded_walking_settings": {
+        "visible_school_timelines": 4,
+        "visible_return_panels": 4,
         "viewport_width_px": 1440,
         "document_client_width_px": 1440,
         "document_scroll_width_px": 1440,
         "body_scroll_width_px": 1440,
         "overflow_px": 0,
         "smallest_target_height_px": 44,
-        "smallest_target_width_px": 65
+        "smallest_target_width_px": 63
+      },
+      "selected_long_stop": {
+        "visible_school_timelines": 3,
+        "visible_return_panels": 3,
+        "viewport_width_px": 1440,
+        "document_client_width_px": 1440,
+        "document_scroll_width_px": 1440,
+        "body_scroll_width_px": 1440,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 63
       },
       "screenshots": 2,
       "console_or_http_errors": 0,
@@ -59,6 +87,9 @@
         "school_details",
         "stop_name_filter",
         "stop_selection",
+        "long_stop_label",
+        "invalid_input",
+        "keyboard_focus",
         "outside_feed_date",
         "reset",
         "school_start",
@@ -73,32 +104,60 @@
       },
       "initial": {
         "png": "390-initial.png",
+        "visible_school_timelines": 2,
+        "visible_return_panels": 2,
         "viewport_width_px": 390,
         "document_client_width_px": 390,
         "document_scroll_width_px": 390,
         "body_scroll_width_px": 390,
         "overflow_px": 0,
         "smallest_target_height_px": 44,
-        "smallest_target_width_px": 65
+        "smallest_target_width_px": 68
       },
       "after_club_end": {
         "png": "390-after-club-end.png",
+        "visible_school_timelines": 2,
+        "visible_return_panels": 2,
         "viewport_width_px": 390,
         "document_client_width_px": 390,
         "document_scroll_width_px": 390,
         "body_scroll_width_px": 390,
         "overflow_px": 0,
         "smallest_target_height_px": 44,
-        "smallest_target_width_px": 65
+        "smallest_target_width_px": 68
+      },
+      "expanded_school_details": {
+        "visible_school_timelines": 1,
+        "visible_return_panels": 1,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 63
       },
       "expanded_walking_settings": {
+        "visible_school_timelines": 0,
+        "visible_return_panels": 0,
         "viewport_width_px": 390,
         "document_client_width_px": 390,
         "document_scroll_width_px": 390,
         "body_scroll_width_px": 390,
         "overflow_px": 0,
         "smallest_target_height_px": 44,
-        "smallest_target_width_px": 65
+        "smallest_target_width_px": 63
+      },
+      "selected_long_stop": {
+        "visible_school_timelines": 0,
+        "visible_return_panels": 0,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 63
       },
       "screenshots": 2,
       "console_or_http_errors": 0,
@@ -112,6 +171,9 @@
         "school_details",
         "stop_name_filter",
         "stop_selection",
+        "long_stop_label",
+        "invalid_input",
+        "keyboard_focus",
         "outside_feed_date",
         "reset",
         "school_start",
@@ -121,5 +183,13 @@
     }
   ],
   "browser_version": "160.0.8195.19",
+  "deep_404_status": 404,
+  "contrast_ratios": {
+    "input_border_on_white": 4.41,
+    "timeline_rail_on_white": 4.41,
+    "supporting_text_on_white": 8.08,
+    "supporting_text_on_page": 7.48,
+    "white_text_on_return_band": 6.98
+  },
   "overflow_390_px": 0
 }

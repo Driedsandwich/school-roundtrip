@@ -11,6 +11,12 @@ const MIME = {
 };
 
 export function siteServer() {
+  const notFound = resolve(site, '404.html');
+  function sendNotFound(request, response) {
+    response.writeHead(404, { 'Content-Type': MIME.html, 'X-Content-Type-Options': 'nosniff' });
+    if (request.method === 'HEAD') response.end();
+    else createReadStream(notFound).pipe(response);
+  }
   return createServer(async (request, response) => {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       response.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -27,7 +33,7 @@ export function siteServer() {
       const part = pathname.startsWith(prefix) ? pathname.slice(prefix.length) : pathname.slice(1);
       const file = resolve(site, part || 'index.html');
       if (!file.startsWith(site.endsWith(sep) ? site : site + sep)) {
-        response.writeHead(404).end('File not found');
+        sendNotFound(request, response);
         return;
       }
       const info = await stat(file);
@@ -37,7 +43,7 @@ export function siteServer() {
       if (request.method === 'HEAD') response.end();
       else createReadStream(file).pipe(response);
     } catch {
-      response.writeHead(404).end('File not found');
+      sendNotFound(request, response);
     }
   });
 }

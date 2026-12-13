@@ -3,5 +3,6 @@ node_modules/
 .work/
 packages/transit-core/dist/
 packages/transit-core/data/
+packages/transit-core/test/integration/output/
 
 .npmrc

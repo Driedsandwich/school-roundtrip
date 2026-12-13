@@ -4,16 +4,20 @@
 
 ## 画面を使う
 
-`site/` はそのまま静的配信できます。GitHub Pages のプロジェクトサイトのような下の階層でも、同じフォルダ構成で動きます。公開サイトを開く人はブラウザーだけで使えます。手元でHTTP配信するときは Node.js 20 以上で次を実行します。依存パッケージの導入やビルドは不要です。
+公開先は [通える高校・帰れる放課後](https://driedsandwich.github.io/school-roundtrip/) です。閲覧にはブラウザーを使います。
+
+GitHub の Settings → Pages で公開元を GitHub Actions に設定します。`main` への push または Actions の手動実行で、収録済みの `site/` が配信されます。配信手順は [pages.yml](.github/workflows/pages.yml) にあります。[GitHub Pages の公開元設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+手元でHTTP配信するときは Node.js 20 以上で次を実行します。依存パッケージの導入やビルドは不要です。
 
 ```sh
 npm run serve
 ```
 
-[ローカル画面](http://127.0.0.1:8080/school-roundtrip/)の「部活終了」を **18:00 → 19:00** に変えると、既定の前橋駅6番のりばでは、前橋市立前橋高校の帰りが **18:52発** から **帰りの便なし** に変わります。「詳細」でその日の最終便と判定理由を確認できます。
+[ローカル画面](http://127.0.0.1:8080/school-roundtrip/)で「部活終了」を **18:00 → 19:00** に変えると、既定の前橋駅6番のりばでは、前橋市立前橋高校の帰りが **18:52発** から **帰りの便なし** に変わります。スマートフォンでは「条件変更」から入力できます。「詳細」でその日の最終便と判定理由を確認できます。
 
-- 自宅近くの停留所名を入力し、絞り込まれた候補から行きに使う標柱を選びます。同じ名前の標柱は、のりばや行先の説明で区別します。
-- 日付、始業（学校に着いていたい時刻）、部活終了の時刻を変えるとその場で再計算します。「徒歩の推計」で係数と速さを変更できます。
+- 自宅近くの停留所名を入力し、絞り込まれた候補から朝に乗る停留所を選びます。同じ名前の停留所は、のりばや行先の説明で区別します。既定の停留所は前橋駅北口の6番のりばです。[永井運輸ののりば案内](https://www.nagai-unyu.net/scheduled-bus/)
+- 日付、始業（学校に着いていたい時刻）、部活終了の時刻を変えるとその場で再計算します。「停留所〜校地の徒歩推計」で距離の倍率と歩く速さを変更できます。
 - 帰り便の太い帯は最初に乗れる便です。破線は帰りの便がないか、期間外で判定に使えるデータがないことを示します。各校の「詳細」で朝に乗る最後の便、最初と最後の帰り便、降車標柱、計算の根拠をまとめて確認できます。
 
 ブラウザーは同じサイトの静的ファイルを読み、入力をブラウザー内で計算します。Cookie、アクセス解析、入力送信、外部フォント配信、地図タイルは使いません。
@@ -21,17 +25,17 @@ npm run serve
 ## 計算の範囲
 
 - **永井バスの直通便だけ**を検索します。GTFS の `calendar` と `calendar_dates` を使い、その日に運行するサービスに限定します。便の停車順と乗降可否を確認します。乗り換え、他社交通、リアルタイムの運休・遅延は対象外です。
-- 行きは選んだ標柱から乗ります。帰りは同じ名前で選んだ標柱から直線150 m以内の標柱でも降りられます。自宅側の徒歩は0分扱いです。画面の「帰宅」は家側の標柱に着く時刻です。「帰りの便なし」の数は、朝の便が成立するかどうかとは別に集計します。
+- 行きは選んだ標柱から乗ります。帰りは同じ名前で選んだ標柱から直線150 m以内の標柱でも降りられます。自宅側の徒歩は0分扱いです。画面の「家側の停留所着」は家の近くの停留所に着く時刻です。「帰りに乗れる便なし」は指定日に区間の直通便がない学校と、部活終了から停留所までの徒歩を含めると乗れない学校を含みます。朝便の有無は別に数えます。
 - 学校側は提供された候補表の最寄り標柱を使います。校地の点に最も近い標柱と、その標柱から500 m以内の同名標柱です。通常利用する門の座標を確定できた学校は0校です。
 - 学校側の徒歩は **校地点までの直線距離 × 係数 ÷ 歩く速さ** の推計値です。直線距離は球面距離を0.1 mまで記録し、徒歩は秒に丸めます。既定は係数1.3、速さ80 m/分で、画面と MCP で変更できます。門、歩道や横断、信号、坂、余分な待ち時間は含めません。
 - 行きは徒歩後の校地到着が始業以前の便から、発車が最も遅いものを選びます。余裕は校地到着から始業までです。帰りは部活終了と同時に校地を出て、徒歩後に乗車できる便を、発車時刻で最初と最後に分けます。待ちは標柱への参考到着から発車までです。ちょうどの時刻も含めます。
-- 有効期間は **2026-10-01〜2027-09-30** です。期間外は「データなし」と表示します。学校の授業日や部活動の実際の終了時刻は入力する人が確認してください。
+- 有効期間は **2026-10-01〜2027-09-30** です。期間外は「期間外」と表示し、通学可否の数は出ません。学校の授業日や部活動の実際の終了時刻は入力する人が確認してください。
 
 ## 読むだけの API
 
-[一覧](site/api/v1/index.json)に全標柱の比較ファイルがあります。すべて静的 JSON、GET のみです。[OpenAPI 3.1](site/openapi.json)と[AI 向け案内（日・英）](site/llms.txt)も同梱しています。
+全標柱の既定比較は静的 JSON の GET で取得できます。相対の `href` は API 一覧ファイルのURLを基準に解決します。[公開API一覧](https://driedsandwich.github.io/school-roundtrip/api/v1/index.json) ／ [OpenAPI 3.1](https://driedsandwich.github.io/school-roundtrip/openapi.json) ／ [AI 向け案内（日・英）](https://driedsandwich.github.io/school-roundtrip/llms.txt)
 
-| パス（`site/api/v1/` から） | 内容 |
+| パス（公開サイトの `api/v1/` から） | 内容 |
 | --- | --- |
 | `index.json` | API と標柱別ファイルの一覧 |
 | `schools.json` | 高校10校の校地の座標、最寄り標柱と距離 |
@@ -39,7 +43,7 @@ npm run serve
 | `service-days.json` | 全365日の運行区分、例外、対象便数 |
 | `default/<stop_id>.json` | 各標柱から10校への既定比較。2026-12-01、08:30始業、18:00部活終了 |
 
-API は日時をクエリで受け取りません。応答には取得時刻・SHA-256 の先頭12桁・出典・計算条件・根拠IDが付きます。結果の `outbound.trip`、`return.first`、`return.last` が `null` のときは対応する `reason` を見ます。朝夕の条件を変更した比較はブラウザーで実行できます。時刻は日本時間の運行日基準です。
+API は日時をクエリで受け取りません。応答には取得時刻・SHA-256 の先頭12桁・出典・計算条件・根拠IDが付きます。結果の `outbound.trip`、`return.first`、`return.last` が `null` のときは対応する `reason` を見ます。`no_return_count` は区間に直通便がない学校も含みます。朝夕の条件を変更した比較はブラウザーで実行できます。時刻は日本時間の運行日基準です。
 
 ## MCP
 
@@ -53,14 +57,14 @@ API は日時をクエリで受け取りません。応答には取得時刻・S
 
 例の入力は `{"stop_id":"001007_06","school_id":"D110210000610","date":"2026-12-01","school_start":"08:30","club_end":"19:00"}` です。MCP サーバーが使う道具はローカルの読み取りだけです。
 
-Claude Desktop の `claude_desktop_config.json` の設定例です。Node とリポジトリの絶対パスを環境に合わせてください。[MCP SDK の設定例](https://py.sdk.modelcontextprotocol.io/get-started/real-host/)
+GitHub Pages で使える取得先は静的ファイルの [公開API一覧](https://driedsandwich.github.io/school-roundtrip/api/v1/index.json) です。MCP は手元に取得したリポジトリから起動します。Claude Desktop の `claude_desktop_config.json` では、例の山括弧の部分をそれぞれ手元の絶対パスに置き換えてください。[ローカルMCPの設定例](https://modelcontextprotocol.io/docs/develop/connect-local-servers)
 
 ```json
 {
   "mcpServers": {
     "school-roundtrip": {
-      "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/school-roundtrip/mcp/server.mjs"]
+      "command": "<Node実行ファイルの絶対パス>",
+      "args": ["<school-roundtrip/mcp/server.mjsの絶対パス>"]
     }
   }
 }
@@ -89,19 +93,19 @@ npm run data:refresh
 
 ## 説明資料用の素材
 
-[実測値](submission/facts.json)には、データの行数・属性数、平日の運行日数、全4,010組のうち既定条件で帰りの便がない組数、試験結果があります。祝日などを含む暦上の月〜金の運行日数と、運行区分「平日」が有効な日数をそれぞれ収録しています。
+[実測値](submission/facts.json)には、データの行数・属性数、平日の運行日数、全4,010組のうち既定条件で帰りの直通便に乗れない組数とその理由、試験結果があります。祝日などを含む暦上の月〜金の運行日数と、運行区分「平日」が有効な日数をそれぞれ収録しています。
 
 - [1440pxの初期画面](submission/screens/1440-initial.png) ／ [操作後](submission/screens/1440-after-club-end.png)
 - [390pxの初期画面](submission/screens/390-initial.png) ／ [操作後](submission/screens/390-after-club-end.png) ／ [はみ出しと操作の検査](submission/screens/check.json)
 - [10校の時刻線](submission/figures/school-timelines.svg) ／ [部活終了を遅くしたときの折れ線](submission/figures/no-return-by-club-end.svg)
 
-画面を撮り直す場合は Playwright の Chromium を使用します。下記はブラウザーの保存先を作業フォルダ内に指定する例です。SVGと実測値は同じデータから再生成できます。
+画面を撮り直す場合は Playwright の Chromium を使用します。WebKit と Firefox も入っていれば、390pxのはみ出しを各エンジンで測れます。下記はブラウザーの保存先を作業フォルダ内に指定する例です。SVGと実測値は同じデータから再生成できます。
 
 ```sh
 npm run build:code
 export PLAYWRIGHT_BROWSERS_PATH="$PWD/.work/playwright"
-npx playwright install chromium --only-shell
-npm run submission:screens
+npx playwright install --only-shell chromium webkit firefox
+npm run submission:screens -- --cross-browser
 npm run submission:figures
 npm run submission:facts
 ```
