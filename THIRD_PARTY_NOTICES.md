@@ -14,7 +14,7 @@ DriedSandwich が上記データを加工。提供元ライセンスには免責
 
 | 部品 | 用途 | ライセンス |
 | --- | --- | --- |
-| gtfs-core | 提供された GTFS 計算の芯。乗車時刻順のオプションを追加 | MIT（`packages/transit-core/package.json`） |
+| gtfs-core | 作者が別に作った GTFS の直通便の計算部品（同梱）。乗車時刻順のオプションを追加 | MIT（`packages/transit-core/package.json`） |
 | Noto Sans JP Variable | 静的サイトに同梱。Fontsourceで配布されるWebフォント | SIL Open Font License 1.1。[同梱ライセンス](site/assets/fonts/LICENSE.txt) |
 | fflate | 再ビルド時のZIP読み込み | MIT。[プロジェクト](https://github.com/101arrowz/fflate) |
 | esbuild | ブラウザー用計算モジュールの生成 | MIT。[プロジェクト](https://github.com/evanw/esbuild) |
