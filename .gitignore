@@ -6,3 +6,5 @@ packages/transit-core/data/
 packages/transit-core/test/integration/output/
 
 .npmrc
+
+deck/out/
