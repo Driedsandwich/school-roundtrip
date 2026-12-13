@@ -44,7 +44,7 @@
           <div class="stop-fields">
             <label class="label" for="stop">家の近くの停留所</label>
             <div class="stop-search">
-              <input id="stop-search" type="search" aria-label="停留所名の一部で絞り込む" placeholder="停留所名で絞り込む" autocomplete="off" disabled>
+              <input id="stop-search" type="search" aria-label="停留所名・のりば・標柱IDで絞り込む" placeholder="停留所名・のりば・標柱ID" autocomplete="off" disabled>
             </div>
             <select id="stop" aria-describedby="selected-stop stop-hint" disabled>
               <option value="">データを読み込み中</option>
@@ -52,6 +52,10 @@
             <p class="selected-stop" id="selected-stop"></p>
             <p class="stop-location" id="stop-location"></p>
             <p class="search-status" id="stop-hint" aria-live="polite"></p>
+            <details class="pole-positions" id="pole-positions" hidden>
+              <summary>表示名が同じ候補の位置（緯度・経度）</summary>
+              <ul id="pole-position-list"></ul>
+            </details>
           </div>
           <div class="date-field">
             <label for="service-date">日付</label>
@@ -105,6 +109,7 @@
         </div>
         <div class="school-list" id="schools" aria-busy="true"></div>
         <noscript><p class="message">この画面で比較するには、ブラウザーの JavaScript を有効にしてください。</p></noscript>
+        <p class="result-note">朝側の破線は利用できる朝便なし、帰り側の破線は利用できる帰り便なし。期間外は判定できません。</p>
         <p class="result-note">時刻線の間隔は模式図です。家側の停留所から自宅までの徒歩は計算の対象外です。</p>
       </section>
     </div>

@@ -17,6 +17,7 @@
     "test": "npm run build:code && vitest run --config vitest.config.mjs",
     "build:code": "npm run build --workspace gtfs-core && node scripts/build-code.mjs",
     "serve": "node scripts/serve.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "submission:screens": "node scripts/capture-screens.mjs",
     "submission:figures": "node scripts/make-figures.mjs",
     "submission:facts": "node scripts/make-facts.mjs"

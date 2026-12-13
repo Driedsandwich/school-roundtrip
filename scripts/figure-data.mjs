@@ -1,6 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { compareSchools, createDataset } from '../site/assets/compare.js';
 
+export function morningAbsenceLabel(reason) {
+  return {
+    out_of_feed_period: '朝は期間外',
+    no_service_on_date: '朝は運行なし',
+    no_trip_serves_stops: '朝は直通なし',
+    no_trip_matches_time: '始業には間に合わず',
+  }[reason.code];
+}
+
 export function returnReasons(comparison) {
   const counts = {};
   for (const { return: leg } of comparison.results) {

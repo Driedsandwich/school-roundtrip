@@ -11,7 +11,7 @@
 - [前橋駅6番のりば](https://driedsandwich.github.io/school-roundtrip/api/v1/default/001007_06.json) は 2026-12-01・始業08:30・部活終了18:00 の結果です。
 - return.first / return.last は乗車時刻順。wait_min は徒歩で標柱に着いた後の待ちです。home_stop_arrival は自宅近くの降車標柱の時刻です。
 - summary.no_return_count は朝の結果とは別に、帰りの直通便に乗れない学校を数えます。指定日に区間の直通便がない場合も含みます。各校の理由は return.reason.code と return.reason.message_ja で確認できます。期間外は集計が null になり、判定できません。
-- 根拠として data_version、sources、conditions と evidence の school_id、stop_id、service_id、trip_id を参照してください。
+- 根拠として data_version、sources、conditions と、学校別の results[].evidence にある school_id、outbound_stop_id、return_stop_ids、school_poles、service_ids、trip_ids を参照してください。便ごとの trip_id と service_id は results[] 内の outbound.trip、return.first、return.last、return.earlier_last の各オブジェクトにあります（値が null の場合、その便はありません）。
 - 任意の日付・時刻は [画面](https://driedsandwich.github.io/school-roundtrip/) か、同梱のローカル MCP check_roundtrip で計算できます。静的 API は GET だけです。
 - 出典は永井運輸（GTFS-JP）と国土交通省（国土数値情報 P29、2023年度群馬県）。CC BY 4.0。DriedSandwich が抽出・加工。門位置は未確認で、徒歩は直線距離を用いた推計です。
 
@@ -23,7 +23,7 @@
 - Direct Nagai Bus services only. The specified pole is used for boarding in the morning. The return can use nearby poles of the same name. Home-side walking is excluded.
 - First and last return are ordered by boarding time. The walk uses distance to the campus point, an adjustable multiplier and walking speed. Gate locations are unconfirmed.
 - summary.no_return_count counts schools without a usable direct return trip, including routes with no direct service on the selected date. Morning availability is counted separately. Check return.reason for each school. The count is null outside the dataset validity period.
-- Cite data_version, sources, conditions and evidence IDs. Use the [browser](https://driedsandwich.github.io/school-roundtrip/) or the local MCP check_roundtrip for custom conditions.
+- Cite data_version, sources, conditions and results[].evidence (school_id, outbound_stop_id, return_stop_ids, school_poles, service_ids, trip_ids). Each non-null outbound.trip, return.first, return.last or return.earlier_last in results[] has its own trip_id and service_id. Use the [browser](https://driedsandwich.github.io/school-roundtrip/) or the local MCP check_roundtrip for custom conditions.
 - Sources: Nagai Transportation GTFS-JP and MLIT National Land Numerical Information P29, Gunma, 2023. CC BY 4.0, processed by DriedSandwich.
 
 [OpenAPI 3.1](https://driedsandwich.github.io/school-roundtrip/openapi.json)

@@ -1,5 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -12,14 +14,21 @@ const cwd = fileURLToPath(root);
 const read = async file => JSON.parse(await readFile(new URL(file, root), 'utf8'));
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
-const reportPath = '.work/test-report.json';
-await mkdir(new URL('.work/', root), { recursive: true });
-const vitest = spawnSync(npm, ['test', '--', '--reporter=json', `--outputFile=${reportPath}`], { cwd, encoding: 'utf8' });
-if (vitest.status !== 0) throw new Error(vitest.error ?? vitest.stdout + '\n' + vitest.stderr);
+const reportDir = await mkdtemp(join(tmpdir(), 'school-roundtrip-facts-'));
+let tests;
+try {
+  const reportPath = join(reportDir, 'vitest.json');
+  const vitest = spawnSync(npm, ['test', '--', '--reporter=json', `--outputFile=${reportPath}`], { cwd, encoding: 'utf8' });
+  if (vitest.status !== 0) throw new Error(vitest.error ?? vitest.stdout + '\n' + vitest.stderr);
+  tests = JSON.parse(await readFile(reportPath, 'utf8'));
+} finally {
+  await rm(reportDir, { recursive: true });
+}
 const tsc = spawnSync(npx, ['tsc', '--noEmit', '--pretty', 'false'], { cwd, encoding: 'utf8' });
 if (tsc.status !== 0) throw new Error(tsc.error ?? tsc.stdout + '\n' + tsc.stderr);
-const [tests, measurements, screens, site, processed, api, { dataset, comparison, series }] = await Promise.all([
-  read(reportPath), read('data/processed/measurements.json'), read('submission/screens/check.json'),
+const [measurements, screens, screenFiles, site, processed, api, { dataset, comparison, series }] = await Promise.all([
+  read('data/processed/measurements.json'), read('submission/screens/check.json'),
+  readdir(new URL('submission/screens/', root)),
   fileMetrics(new URL('site/', root)), fileMetrics(new URL('data/processed/', root)),
   fileMetrics(new URL('site/api/v1/', root)), figureData(),
 ]);
@@ -35,6 +44,10 @@ if (noReturnPairCount !== measurements.default_comparison.no_return_pairs) throw
 const { conditions, summary } = comparison;
 const later = series.find(point => point.club_end === '19:00');
 const n = count => count.toLocaleString('ja-JP');
+const browserVersions = { chromium: screens.browser_version };
+for (const [name, engine] of Object.entries(screens.engines_390 ?? {})) {
+  if (engine.browser_version) browserVersions[name] = engine.browser_version;
+}
 const client = new Client({ name: 'school-roundtrip-facts', version: '1.0.0' });
 let tools;
 try {
@@ -82,14 +95,17 @@ const facts = {
     tests_failed: tests.numFailedTests,
     tests_skipped: tests.numPendingTests + tests.numTodoTests,
     tsc_command: 'npx tsc --noEmit',
-    tsc_errors: (tsc.stdout.match(/error TS\d+:/g) ?? []).length,
+    tsc_errors: ((tsc.stdout + tsc.stderr).match(/error TS\d+:/g) ?? []).length,
+    site_files: site.files,
     site_bytes: site.bytes,
     processed_bytes: processed.bytes,
     distributed_bytes: site.bytes + processed.bytes,
     api_files: api.files,
     mcp_tools: tools.length,
     mcp_tool_names: tools.map(tool => tool.name),
-    screen_pngs: screens.viewports.reduce((sum, viewport) => sum + viewport.screenshots, 0),
+    screen_pngs: screenFiles.filter(file => file.endsWith('.png')).length,
+    screen_pngs_updated: screens.screenshots_updated ?? true,
+    browser_versions: browserVersions,
     overflow_390_px: screens.overflow_390_px,
   },
   evidence_files: {

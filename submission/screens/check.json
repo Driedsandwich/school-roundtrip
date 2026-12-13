@@ -2,6 +2,7 @@
   "engine": "Chromium",
   "playwright": "1.66.0",
   "entry": "/school-roundtrip/",
+  "screenshots_updated": true,
   "initial": {
     "stop_id": "001007_06",
     "date": "2026-12-01",
@@ -65,8 +66,8 @@
         "smallest_target_width_px": 63
       },
       "selected_long_stop": {
-        "visible_school_timelines": 3,
-        "visible_return_panels": 3,
+        "visible_school_timelines": 4,
+        "visible_return_panels": 4,
         "viewport_width_px": 1440,
         "document_client_width_px": 1440,
         "document_scroll_width_px": 1440,
@@ -74,6 +75,15 @@
         "overflow_px": 0,
         "smallest_target_height_px": 44,
         "smallest_target_width_px": 63
+      },
+      "stop_options": {
+        "unique_option_labels": 401,
+        "duplicate_label_groups": 55,
+        "duplicate_poles_with_position": 110,
+        "roundtrip_schools_by_takigawa_pole": {
+          "008002_01": 1,
+          "008002_02": 0
+        }
       },
       "screenshots": 2,
       "console_or_http_errors": 0,
@@ -87,6 +97,8 @@
         "school_details",
         "stop_name_filter",
         "stop_selection",
+        "stop_display_search",
+        "duplicate_pole_labels",
         "long_stop_label",
         "invalid_input",
         "keyboard_focus",
@@ -159,6 +171,31 @@
         "smallest_target_height_px": 44,
         "smallest_target_width_px": 63
       },
+      "stop_options": {
+        "unique_option_labels": 401,
+        "duplicate_label_groups": 55,
+        "duplicate_poles_with_position": 110,
+        "roundtrip_schools_by_takigawa_pole": {
+          "008002_01": 1,
+          "008002_02": 0
+        }
+      },
+      "wrapped_timeline": {
+        "label": "間に合う便なし",
+        "label_lines": 2,
+        "dot_centers_y_px": [
+          42.375,
+          42.375,
+          42.375,
+          42.375
+        ]
+      },
+      "edit_conditions_from_school_list": {
+        "school_id": "D110310000020",
+        "search_visible_on_open": true,
+        "school_y_before_px": 331.328125,
+        "school_y_after_px": 331.328125
+      },
       "screenshots": 2,
       "console_or_http_errors": 0,
       "external_requests": 0,
@@ -171,6 +208,8 @@
         "school_details",
         "stop_name_filter",
         "stop_selection",
+        "stop_display_search",
+        "duplicate_pole_labels",
         "long_stop_label",
         "invalid_input",
         "keyboard_focus",
@@ -190,6 +229,121 @@
     "supporting_text_on_white": 8.08,
     "supporting_text_on_page": 7.48,
     "white_text_on_return_band": 6.98
+  },
+  "engines_390": {
+    "chromium": {
+      "browser_version": "160.0.8195.19",
+      "mobile_emulation": true,
+      "overflow_px": 0
+    },
+    "webkit": {
+      "browser_version": "27.2",
+      "mobile_emulation": true,
+      "initial": {
+        "visible_school_timelines": 2,
+        "visible_return_panels": 2,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 68
+      },
+      "after_club_end": {
+        "visible_school_timelines": 2,
+        "visible_return_panels": 2,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 68
+      },
+      "expanded_conditions": {
+        "visible_school_timelines": 0,
+        "visible_return_panels": 0,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 29,
+        "smallest_target_width_px": 68
+      },
+      "wrapped_timeline": {
+        "label": "間に合う便なし",
+        "label_lines": 2,
+        "dot_centers_y_px": [
+          42.375,
+          42.375,
+          42.375,
+          42.375
+        ]
+      },
+      "edit_conditions_from_school_list": {
+        "school_id": "D110310000020",
+        "search_visible_on_open": true,
+        "school_y_before_px": 331.21875,
+        "school_y_after_px": 331.21875
+      },
+      "overflow_px": 0
+    },
+    "firefox": {
+      "browser_version": "162.0",
+      "mobile_emulation": false,
+      "initial": {
+        "visible_school_timelines": 2,
+        "visible_return_panels": 2,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 68
+      },
+      "after_club_end": {
+        "visible_school_timelines": 2,
+        "visible_return_panels": 2,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 68
+      },
+      "expanded_conditions": {
+        "visible_school_timelines": 0,
+        "visible_return_panels": 0,
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 68
+      },
+      "wrapped_timeline": {
+        "label": "間に合う便なし",
+        "label_lines": 2,
+        "dot_centers_y_px": [
+          42.399993896484375,
+          42.399993896484375,
+          42.399993896484375,
+          42.399993896484375
+        ]
+      },
+      "edit_conditions_from_school_list": {
+        "school_id": "D110310000020",
+        "search_visible_on_open": true,
+        "school_y_before_px": 331.1333312988281,
+        "school_y_after_px": 331.1333312988281
+      },
+      "overflow_px": 0
+    }
   },
   "overflow_390_px": 0
 }

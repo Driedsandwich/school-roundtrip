@@ -1,4 +1,4 @@
-import { compareSchools, createDataset, DEFAULTS, findStops, TIME_PATTERN } from './compare.js';
+import { compareSchools, createDataset, DEFAULTS, TIME_PATTERN } from './compare.js';
 
 const $ = id => document.getElementById(id);
 const fields = {
@@ -14,6 +14,7 @@ const schools = $('schools');
 const reset = $('reset');
 const error = $('error');
 const editConditions = $('edit-conditions');
+const conditionsPanel = editConditions.closest('.conditions');
 const opened = new Set();
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -34,15 +35,18 @@ function point(value, label) {
   return `<div class="point"><strong>${esc(value)}</strong><span class="rail" aria-hidden="true"><span class="dot"></span></span><small>${label}</small></div>`;
 }
 
-function labelStop(stop) {
+function gtfsStopLabel(stop) {
   return stop.stop_name + (stop.description ? ' / ' + stop.description : '');
 }
 
 function boardingPlace(stop) {
   // 永井運輸「前橋駅北口バスのりばのご案内」。GTFSの停留所名とIDは計算にそのまま使用する。
   if (stop.stop_id === '001007_06') return '前橋駅北口 6番のりば';
-  return labelStop(stop);
+  return gtfsStopLabel(stop);
 }
+
+const coordinates = stop => `${stop.stop_lat}, ${stop.stop_lon}`;
+const normalizeSearch = value => value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('ja');
 
 function absentLabel(reason, timeLabel) {
   return {
@@ -169,25 +173,46 @@ async function start() {
 
   const allStops = [...dataset.data.stops].sort((a, b) => a.stop_name.localeCompare(b.stop_name, 'ja') ||
     a.stop_id.localeCompare(b.stop_id));
+  const labelCounts = new Map();
+  for (const stop of allStops) {
+    const label = boardingPlace(stop);
+    labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
+  }
+  const needsPoleId = stop => labelCounts.get(boardingPlace(stop)) > 1;
+  const selectedLabel = stop => needsPoleId(stop)
+    ? `${boardingPlace(stop)}（標柱 ${stop.stop_id}）` : boardingPlace(stop);
+  const optionLabel = stop => needsPoleId(stop)
+    ? `標柱 ${stop.stop_id} ｜ ${boardingPlace(stop)} ｜ ${coordinates(stop)}` : boardingPlace(stop);
+  const searchTerms = new Map(allStops.map(stop => [stop.stop_id, [
+    stop.stop_name, stop.description ?? '', stop.stop_id, gtfsStopLabel(stop), optionLabel(stop), selectedLabel(stop),
+  ].map(normalizeSearch)]));
+
   function setStopOptions(selected, term = '') {
-    const matched = term.trim() ? new Set(findStops(dataset, term).map(s => s.stop_id)) : null;
-    const visible = matched ? allStops.filter(s => matched.has(s.stop_id)) : allStops;
+    const query = normalizeSearch(term);
+    const visible = query
+      ? allStops.filter(stop => searchTerms.get(stop.stop_id).some(text => text.includes(query))) : allStops;
     const selectedStop = dataset.feed.stops.get(selected);
-    const visibleOptions = visible.map(stop => new Option(labelStop(stop), stop.stop_id));
-    if (matched && !matched.has(selected)) visibleOptions.unshift(new Option('現在：' + labelStop(selectedStop), selected));
+    const visibleOptions = visible.map(stop => new Option(optionLabel(stop), stop.stop_id));
+    if (query && !visible.includes(selectedStop)) visibleOptions.unshift(new Option('現在：' + optionLabel(selectedStop), selected));
     fields.stop_id.replaceChildren(...visibleOptions);
     fields.stop_id.value = selected;
-    $('stop-hint').textContent = matched
-      ? (visible.length ? `停留所名が一致する候補 ${visible.length}件` : '該当なし。今の停留所で表示中')
-      : '名前で候補を絞り、朝に乗る場所を選びます。';
+    $('stop-hint').textContent = query
+      ? (visible.length ? `一致する候補 ${visible.length}件` : '該当なし。今の停留所で表示中')
+      : '名前・のりば・標柱IDで候補を絞り、朝に乗る場所を選びます。';
+    const duplicateMatches = query ? visible.filter(needsPoleId) : [];
+    const positions = $('pole-positions');
+    positions.hidden = duplicateMatches.length === 0;
+    if (positions.hidden) positions.open = false;
+    $('pole-position-list').innerHTML = duplicateMatches
+      .map(stop => `<li>${esc(selectedLabel(stop))}　${esc(coordinates(stop))}</li>`).join('');
   }
 
   function render() {
     const input = Object.fromEntries(Object.entries(fields).map(([key, field]) =>
       [key, field.type === 'number' ? field.valueAsNumber : field.value]));
     const stop = dataset.feed.stops.get(input.stop_id);
-    $('selected-stop').textContent = boardingPlace(stop);
-    $('stop-location').textContent = `位置（緯度・経度） ${stop.stop_lat}, ${stop.stop_lon}`;
+    $('selected-stop').textContent = selectedLabel(stop);
+    $('stop-location').textContent = `位置（緯度・経度） ${coordinates(stop)}`;
     let comparison;
     try {
       comparison = compareSchools(dataset, input);
@@ -199,7 +224,7 @@ async function start() {
     }
     const { results, conditions, service_day: day, origin, summary } = comparison;
     $('walk-values').textContent = `距離 ${conditions.walk_factor}倍・速さ ${conditions.walk_speed_m_min}m/分`;
-    $('compact-stop').textContent = boardingPlace(origin);
+    $('compact-stop').textContent = selectedLabel(origin);
     $('compact-times').textContent = `始業 ${conditions.school_start} ／ 部活終了 ${conditions.club_end}`;
     $('context').textContent = `${day.date}（${WEEKDAYS[day.weekday]}）`;
     const known = summary.no_return_count !== null;
@@ -255,10 +280,27 @@ async function start() {
   filter.disabled = false;
   reset.disabled = false;
   editConditions.disabled = false;
+  let returnPosition;
   editConditions.addEventListener('click', () => {
     const expanded = editConditions.getAttribute('aria-expanded') === 'true';
+    if (!expanded) {
+      const panelBottom = conditionsPanel.getBoundingClientRect().bottom;
+      const school = [...schools.children].find(card => {
+        const { top, bottom } = card.getBoundingClientRect();
+        return bottom > panelBottom && top < window.innerHeight;
+      });
+      returnPosition = { id: school?.dataset.school, top: school?.getBoundingClientRect().top, y: window.scrollY };
+    }
     editConditions.setAttribute('aria-expanded', String(!expanded));
     editConditions.textContent = expanded ? '条件変更' : '条件を閉じる';
+    if (!expanded) {
+      conditionsPanel.scrollIntoView({ block: 'start' });
+    } else {
+      const anchor = returnPosition.id && $('name-' + returnPosition.id)?.closest('.school');
+      if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - returnPosition.top);
+      else window.scrollTo(0, returnPosition.y);
+      returnPosition = undefined;
+    }
   });
   filter.addEventListener('input', () => setStopOptions(fields.stop_id.value, filter.value));
   reset.addEventListener('click', setDefaults);

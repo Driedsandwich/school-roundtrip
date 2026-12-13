@@ -3,12 +3,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright';
-import { siteServer } from './serve.mjs';
+import { PROJECT_PATH, siteServer } from './serve.mjs';
 import { DEFAULTS } from '../site/assets/compare.js';
 
 const folder = new URL('../submission/screens/', import.meta.url);
+const checkOnly = process.argv.includes('--check-only');
 await mkdir(folder, { recursive: true });
-const server = siteServer();
+const server = siteServer({ projectOnly: true });
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const origin = `http://127.0.0.1:${server.address().port}`;
@@ -16,7 +17,8 @@ const report = {
   engine: 'Chromium',
   playwright: JSON.parse(await readFile(
     new URL('../node_modules/playwright/package.json', import.meta.url), 'utf8')).version,
-  entry: '/school-roundtrip/',
+  entry: PROJECT_PATH,
+  screenshots_updated: !checkOnly,
   initial: { stop_id: DEFAULTS.stop_id, date: DEFAULTS.date, school_start: DEFAULTS.school_start, club_end: DEFAULTS.club_end },
   after: { club_end: '19:00', checked_detail_school_id: 'D110210000610' },
   viewports: [],
@@ -71,6 +73,106 @@ const toggleConditions = async page => {
 };
 const toTop = page => page.evaluate(() => window.scrollTo(0, 0));
 const clubEnd = page => page.locator('#club-end');
+const schoolStart = page => page.locator('#school-start');
+
+async function checkStopOptions(page) {
+  const select = page.locator('#stop');
+  const search = page.locator('#stop-search');
+  const catalog = await readFile(new URL('../site/api/v1/stops.json', import.meta.url), 'utf8').then(JSON.parse);
+  const options = new Map(await select.locator('option').evaluateAll(items => items.map(option => [option.value, option.text])));
+  assert.equal(options.size, catalog.stops.length);
+  assert.equal(new Set(options.values()).size, catalog.stops.length);
+  const byLabel = new Map();
+  for (const stop of catalog.stops) {
+    const label = `${stop.stop_name} / ${stop.description ?? ''}`;
+    if (!byLabel.has(label)) byLabel.set(label, []);
+    byLabel.get(label).push(stop);
+  }
+  const duplicateGroups = [...byLabel.values()].filter(stops => stops.length > 1);
+  const duplicates = duplicateGroups.flat();
+  for (const { stop_id, stop_lat, stop_lon } of duplicates) {
+    assert.ok(options.get(stop_id).includes(`標柱 ${stop_id}`));
+    assert.ok(options.get(stop_id).includes(`${stop_lat}, ${stop_lon}`));
+  }
+  for (const term of ['前橋駅北口', '前橋駅北口 6番のりば', '6番のりば', '1番のりば（県庁・前橋公園方面）', '００１００７＿０６']) {
+    await search.fill(term);
+    const expected = term.includes('県庁') ? '001007_01' : DEFAULTS.stop_id;
+    const option = await select.locator(`option[value="${expected}"]`).textContent();
+    assert.ok(!option.startsWith('現在：'), term);
+  }
+  await search.fill('滝川橋');
+  const positions = page.locator('#pole-positions');
+  await positions.locator('summary').click();
+  const rows = positions.locator('li');
+  assert.equal(await rows.count(), duplicates.filter(stop => stop.stop_name === '滝川橋').length);
+  for (const stop of duplicates.filter(stop => stop.stop_name === '滝川橋')) {
+    const row = rows.filter({ hasText: stop.stop_id });
+    assert.ok(await row.isVisible());
+    assert.ok((await row.textContent()).includes(`${stop.stop_lat}, ${stop.stop_lon}`));
+  }
+  const counts = {};
+  for (const [id, expected] of [['008002_01', 1], ['008002_02', 0]]) {
+    await select.selectOption(id);
+    assert.ok((await page.locator('#selected-stop').textContent()).includes(`標柱 ${id}`));
+    assert.ok((await page.locator('#compact-stop').textContent()).includes(`標柱 ${id}`));
+    const [, count] = (await page.locator('#summary').innerText()).match(/朝・帰りとも乗れる (\d+)校/);
+    assert.equal(Number(count), expected);
+    counts[id] = Number(count);
+  }
+  await page.locator('#reset').click();
+  return { unique_option_labels: new Set(options.values()).size, duplicate_label_groups: duplicateGroups.length,
+    duplicate_poles_with_position: duplicates.length, roundtrip_schools_by_takigawa_pole: counts };
+}
+
+async function checkWrappedTimeline(page, school) {
+  await schoolStart(page).fill('0810');
+  await schoolStart(page).blur();
+  assert.match(await school.locator('.school-stop').innerText(), /始業に間に合う便なし/);
+  await toggleConditions(page);
+  await waitForFonts(page);
+  const measurements = await school.locator('.timeline').evaluate(timeline => {
+    const time = timeline.querySelector('.point strong');
+    const range = document.createRange();
+    range.selectNodeContents(time);
+    const timelineTop = timeline.getBoundingClientRect().top;
+    return {
+      label: time.textContent,
+      label_lines: new Set([...range.getClientRects()].map(rect => rect.top)).size,
+      dot_centers_y_px: [...timeline.querySelectorAll('.dot')].map(dot => {
+        const { top, height } = dot.getBoundingClientRect();
+        return top + height / 2 - timelineTop;
+      }),
+    };
+  });
+  assert.equal(measurements.label, '間に合う便なし');
+  assert.ok(measurements.label_lines > 1);
+  assert.equal(measurements.dot_centers_y_px.length, 4);
+  assert.equal(new Set(measurements.dot_centers_y_px).size, 1);
+  return measurements;
+}
+
+async function checkConditionsScroll(page) {
+  const school = page.locator('.school').nth(7);
+  const edit = page.locator('#edit-conditions');
+  await school.evaluate(card => card.scrollIntoView({ block: 'center' }));
+  const yBefore = (await school.boundingBox()).y;
+  assert.ok(yBefore >= 0 && yBefore < 844);
+  assert.ok(await page.evaluate(() => window.scrollY > innerHeight));
+  await edit.click();
+  assert.equal(await edit.getAttribute('aria-expanded'), 'true');
+  const visible = await page.locator('#stop-search').evaluate(input => {
+    const bounds = input.getBoundingClientRect();
+    return bounds.top >= 0 && bounds.bottom <= innerHeight;
+  });
+  assert.ok(visible);
+  await edit.click();
+  assert.equal(await edit.getAttribute('aria-expanded'), 'false');
+  const yAfter = (await school.boundingBox()).y;
+  assert.ok(Math.abs(yAfter - yBefore) <= 1, JSON.stringify({ yBefore, yAfter }));
+  return { school_id: await school.getAttribute('data-school'), search_visible_on_open: visible,
+    school_y_before_px: yBefore, school_y_after_px: yAfter };
+}
+
 let browser;
 try {
   browser = await chromium.launch({
@@ -133,7 +235,7 @@ try {
       const initial = await measure(page);
       assert.ok(initial.visible_school_timelines >= 2);
       assert.ok(initial.visible_return_panels >= 2);
-      await page.screenshot({ path: fileURLToPath(new URL(initialPath, folder)), animations: 'disabled' });
+      if (!checkOnly) await page.screenshot({ path: fileURLToPath(new URL(initialPath, folder)), animations: 'disabled' });
 
       await page.keyboard.press('Tab');
       assert.equal(await page.evaluate(() => document.activeElement.id), viewport.width === 390 ? 'edit-conditions' : 'reset');
@@ -168,12 +270,13 @@ try {
       const changed = await measure(page);
       assert.ok(changed.visible_return_panels >= 2);
       const changedPath = `${viewport.width}-after-club-end.png`;
-      await page.screenshot({ path: fileURLToPath(new URL(changedPath, folder)), animations: 'disabled' });
+      if (!checkOnly) await page.screenshot({ path: fileURLToPath(new URL(changedPath, folder)), animations: 'disabled' });
 
       await school.getByRole('button', { name: '前橋市立前橋高校の詳細' }).click();
       assert.match(await school.locator('.detail-content').innerText(), /最終便\s+18:52/);
       const schoolDetails = await measure(page);
       await toggleConditions(page);
+      const stopOptions = await checkStopOptions(page);
       await page.locator('#stop-search').fill('けやきウォーク南');
       assert.match(await page.locator('#stop-hint').innerText(), /2件/);
       await page.locator('#stop').selectOption('006003_01');
@@ -189,9 +292,13 @@ try {
       assert.match(await school.locator('.timeline').innerText(), /期間外/);
       await page.locator('#reset').click();
       assert.match(await mainReturn.innerText(), /18:52/);
-      await page.locator('#school-start').fill('0810');
-      await page.locator('#school-start').blur();
-      assert.match(await school.locator('.school-stop').innerText(), /始業に間に合う便なし/);
+      let mobile;
+      if (viewport.width === 390) {
+        const wrapped_timeline = await checkWrappedTimeline(page, school);
+        const edit_conditions_from_school_list = await checkConditionsScroll(page);
+        mobile = { wrapped_timeline, edit_conditions_from_school_list };
+        await toggleConditions(page);
+      }
       await page.locator('#reset').click();
       await page.locator('.walk-settings summary').click();
       await page.locator('#walk-factor').fill('1.8');
@@ -218,27 +325,32 @@ try {
       assert.deepEqual(dataRequests, [report.entry + 'assets/data.json']);
       report.viewports.push({
         viewport,
-        initial: { png: initialPath, ...initial },
-        after_club_end: { png: changedPath, ...changed },
+        initial: { ...(!checkOnly && { png: initialPath }), ...initial },
+        after_club_end: { ...(!checkOnly && { png: changedPath }), ...changed },
         expanded_school_details: schoolDetails,
         expanded_walking_settings: expanded,
         selected_long_stop: longStop,
-        screenshots: 2,
+        stop_options: stopOptions,
+        ...mobile,
+        screenshots: checkOnly ? 0 : 2,
         console_or_http_errors: errors.length,
         external_requests: external.length,
         local_json_requests: dataRequests,
         cookies: 0,
         checked_operations: ['club_end', 'school_details', 'stop_name_filter', 'stop_selection',
-          'long_stop_label', 'invalid_input', 'keyboard_focus', 'outside_feed_date', 'reset', 'school_start', 'walk_factor', 'walk_speed'],
+          'stop_display_search', 'duplicate_pole_labels', 'long_stop_label', 'invalid_input', 'keyboard_focus',
+          'outside_feed_date', 'reset', 'school_start', 'walk_factor', 'walk_speed'],
       });
     } finally {
       await context.close();
     }
   }
-  const widths = Object.values(report.viewports.find(item => item.viewport.width === 390))
+  const mobileChromium = report.viewports.find(item => item.viewport.width === 390);
+  const widths = Object.values(mobileChromium)
     .filter(value => value?.overflow_px !== undefined).map(value => value.overflow_px);
   if (process.argv.includes('--cross-browser')) {
-    report.engines_390 = {};
+    report.engines_390 = { chromium: { browser_version: report.browser_version, mobile_emulation: true,
+      overflow_px: Math.max(...widths) } };
     for (const [name, engine] of Object.entries({ webkit, firefox })) {
       let alternate;
       try {
@@ -262,11 +374,17 @@ try {
         await page.locator('.walk-settings summary').click();
         await waitForFonts(page);
         const expanded = await measure(page);
+        await page.locator('#reset').click();
+        const school = page.locator('[data-school="D110210000610"]');
+        const wrapped_timeline = await checkWrappedTimeline(page, school);
+        const edit_conditions_from_school_list = await checkConditionsScroll(page);
         assert.ok([initial, changed, expanded].every(bounds => bounds.viewport_width_px === 390));
         const overflow = Math.max(initial.overflow_px, changed.overflow_px, expanded.overflow_px);
+        assert.equal(overflow, 0);
         widths.push(overflow);
         report.engines_390[name] = { browser_version: alternate.version(), mobile_emulation: name === 'webkit',
-          initial, after_club_end: changed, expanded_conditions: expanded, overflow_px: overflow };
+          initial, after_club_end: changed, expanded_conditions: expanded, wrapped_timeline,
+          edit_conditions_from_school_list, overflow_px: overflow };
       } catch (cause) {
         if (alternate) throw cause;
         report.engines_390[name] = { status: 'launch_failed' };

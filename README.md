@@ -16,9 +16,9 @@ npm run serve
 
 [ローカル画面](http://127.0.0.1:8080/school-roundtrip/)で「部活終了」を **18:00 → 19:00** に変えると、既定の前橋駅6番のりばでは、前橋市立前橋高校の帰りが **18:52発** から **帰りの便なし** に変わります。スマートフォンでは「条件変更」から入力できます。「詳細」でその日の最終便と判定理由を確認できます。
 
-- 自宅近くの停留所名を入力し、絞り込まれた候補から朝に乗る停留所を選びます。同じ名前の停留所は、のりばや行先の説明で区別します。既定の停留所は前橋駅北口の6番のりばです。[永井運輸ののりば案内](https://www.nagai-unyu.net/scheduled-bus/)
+- 停留所名、のりば、行先の説明、標柱IDで候補を絞り、朝に乗る停留所を選びます。同じ表示名の候補は、標柱IDとGTFSの緯度・経度で区別できます。候補欄の文字が収まらないときは、検索して「表示名が同じ候補の位置（緯度・経度）」を開くと選ぶ前に位置を確認できます。選んだ標柱IDはスマートフォンの条件要約にも表示します。既定の停留所は前橋駅北口の6番のりばです。[永井運輸ののりば案内](https://www.nagai-unyu.net/scheduled-bus/)
 - 日付、始業（学校に着いていたい時刻）、部活終了の時刻を変えるとその場で再計算します。「停留所〜校地の徒歩推計」で距離の倍率と歩く速さを変更できます。
-- 帰り便の太い帯は最初に乗れる便です。破線は帰りの便がないか、期間外で判定に使えるデータがないことを示します。各校の「詳細」で朝に乗る最後の便、最初と最後の帰り便、降車標柱、計算の根拠をまとめて確認できます。
+- 帰り便の太い帯は最初に乗れる便です。朝側の破線は利用できる朝便なし、帰り側の破線は利用できる帰り便なし。期間外は判定できません。各校の「詳細」で朝に乗る最後の便、最初と最後の帰り便、降車標柱、計算の根拠をまとめて確認できます。
 
 ブラウザーは同じサイトの静的ファイルを読み、入力をブラウザー内で計算します。Cookie、アクセス解析、入力送信、外部フォント配信、地図タイルは使いません。
 
@@ -87,9 +87,11 @@ npx tsc --noEmit
 npm run data:refresh
 ```
 
-- `npm test` は計算の芯の単体試験に加え、ブラウザーが使うモジュールと比較JSON 401件の完全一致、GTFSの件数、365日分の運行日と判定、MCPの道具一覧と呼び出しを検査します。芯に同梱の伊賀の結合試験は別データを使う任意の試験です。
+- `npm test` は計算の芯の単体試験に加え、ブラウザーが使うモジュールと比較JSON 401件の完全一致、GTFSの件数、365日分の運行日と判定、説明図、AI向け案内、MCPの道具一覧と呼び出しを検査します。芯に同梱の伊賀の結合試験は、別データを導入後に `npm run test:integration --workspace gtfs-core` で実行できます。
 - `npm run data:refresh` は指定URLから固定版のZIPを `.work/raw/` に取得し、SHA-256 を検証してからマニフェスト・加工済みデータ・APIを再生成します。元ZIPとnpmキャッシュは配布物に含みません。前回取得した版・日時で再ビルドするときは `npm run build` を使います。
 - `src/compare.mjs` と `packages/transit-core` をまとめたブラウザー用モジュールで、静的 API も生成します。配布時に `data/processed/dataset.json` と `site/assets/data.json` の同一性を検査します。
+- ブラウザーの導入後は `npm run submission:screens -- --cross-browser && npm run submission:facts` でPNGを撮り直し、ブラウザーの版とはみ出しの実測を `submission/facts.json` に反映します。
+- `npm run check:pages` は `site/` を手元の `/school-roundtrip/` だけで配信し、トップ、API一覧と標柱別JSON、`llms.txt`、OpenAPI、深い欠損パスの404を検査します。
 
 ## 説明資料用の素材
 
@@ -99,7 +101,7 @@ npm run data:refresh
 - [390pxの初期画面](submission/screens/390-initial.png) ／ [操作後](submission/screens/390-after-club-end.png) ／ [はみ出しと操作の検査](submission/screens/check.json)
 - [10校の時刻線](submission/figures/school-timelines.svg) ／ [部活終了を遅くしたときの折れ線](submission/figures/no-return-by-club-end.svg)
 
-画面を撮り直す場合は Playwright の Chromium を使用します。WebKit と Firefox も入っていれば、390pxのはみ出しを各エンジンで測れます。下記はブラウザーの保存先を作業フォルダ内に指定する例です。SVGと実測値は同じデータから再生成できます。
+画面の撮影には Playwright の Chromium を使用し、WebKit と Firefox でも390px幅を測れます。`submission/screens/check.json` の `screenshots_updated` が `false` の回は `--check-only` で測定した回で、掲載PNGは前回の撮影分です。下記はブラウザーの保存先を作業フォルダ内に指定する例です。
 
 ```sh
 npm run build:code
