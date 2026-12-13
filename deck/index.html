@@ -17,7 +17,7 @@
     --soft: #e4f2f2;
     --line: #c6dcde;
     --control: #508084;
-    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
     font-size: 32px;
     line-height: 1.5;
     color: var(--ink);
@@ -28,6 +28,7 @@
   body { margin: 0; }
   h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
   h1, h2, h3 { line-height: 1.2; }
+  h1, h2 { word-break: keep-all; }
   h1 { font-size: 76px; letter-spacing: -.025em; }
   h2 { font-size: 68px; letter-spacing: -.025em; }
   h3 { font-size: 36px; }
@@ -132,6 +133,10 @@
   .phone { width: 464px; height: 565px; --image-width: 488px; --image-x: -12px; --image-y: -124px; }
   .use-layout { grid-template-columns: minmax(0, 1fr) 492px; gap: 70px; }
   .quote { padding: 16px 24px; border-left: 6px solid var(--accent); background: var(--soft); }
+  #access { gap: 18px; }
+  .supplement { margin-top: auto; padding: 12px 24px; background: var(--soft); font-size: 24px; line-height: 1.4; }
+  .supplement h3 { margin-bottom: 4px; font-size: 26px; }
+  #access .sources { margin-top: 0; }
   .notes {
     position: absolute;
     inset: auto 96px 81px auto;
@@ -193,7 +198,7 @@
   <header class="heading">
     <p class="topic">アーバンデータチャレンジ 本応募 ／ GTFS賞</p>
     <p class="work">通える高校・帰れる放課後</p>
-    <h1 class="question" id="question-title">部活が<span data-fact="example.no_return_by_club_end.8.club_end">19:00</span>に終わったら、帰りのバスに乗れる？</h1>
+    <h1 class="question" id="question-title">部活が<span data-fact="example.no_return_by_club_end.8.club_end">19:00</span>に終わったら、<br>帰りのバスに乗れる？</h1>
     <p class="lead">中学生と保護者が、永井運輸株式会社のGTFS（バス時刻表）で対象<span data-fact="schools">10</span>校の朝と部活後の直通便を比べる。</p>
   </header>
   <div class="flow">
@@ -309,14 +314,14 @@
     </div>
     <div class="pane">
       <h3>国土交通省の学校データ（<span data-fact="scope.policy.school_point" data-project="token">P29</span>）</h3>
-      <p>原データは<span data-fact="p29_points">1,010</span>点、うち高校<span data-fact="p29_high_schools">77</span>校。校地点から標柱までの球面距離で徒歩を推計。確認済みの校門座標は<span data-fact="confirmed_gates">0</span>件。</p>
+      <p>原データは<span data-fact="p29_points">1,010</span>点、うち高校<span data-fact="p29_high_schools">77</span>校。校地点から標柱までの球面距離で徒歩を推計する。</p>
       <p><strong>直線距離 × <span data-fact="scope.policy.walk_factor">1.3</span> ÷ <span data-fact="scope.policy.walk_speed_m_min">80</span>m/分</strong>を秒に丸める。既定の係数と歩く速さは変更できる。</p>
     </div>
   </div>
-  <div class="summary"><strong>帰りは家側の降車標柱まで。</strong> 自宅までの徒歩は含めず、乗車前の余裕も<span data-fact="scope.policy.boarding_buffer_min">0</span>分で計算する。乗り換え・他社便・当日の遅延や運休は対象外。</div>
+  <div class="summary"><strong>帰りは校地点から家側の降車標柱まで。</strong> 部活終了時に校地点を出発し、乗車前の余裕を<span data-fact="scope.policy.boarding_buffer_min">0</span>分として、永井バスの時刻表から直通便を調べる。</div>
   <p class="support">全標柱×対象校では、既定条件の<span data-fact="default_comparison.stop_school_pairs">4,010</span>組のうち帰り便なしが<span data-fact="default_comparison.no_return_pairs">3,395</span>組。区間に直通便なし <strong><span data-fact="default_comparison.no_return_pair_reasons.no_trip_serves_stops">3,367</span>組</strong>、時刻条件に合わない <strong><span data-fact="default_comparison.no_return_pair_reasons.no_trip_matches_time">28</span>組</strong>。</p>
   <footer class="sources"><div><a href="../README.md">計算の範囲（README）</a><a href="../data/processed/measurements.json">計測表（measurements.json）</a></div></footer>
-  <aside class="notes" aria-label="発表者メモ" hidden><h3>発表者メモ</h3><p>家側の到着は降車標柱までです。学校側の徒歩は校地点から求めた推計なので、実際の校門と道順は現地の条件で確かめます。</p></aside>
+  <aside class="notes" aria-label="発表者メモ" hidden><h3>発表者メモ</h3><p>学校側の徒歩は校地点と標柱の距離から推計します。朝は徒歩を含めた校地到着、帰りは家側の降車標柱への到着を表示します。</p></aside>
 </section>
 
 <section class="slide" id="reproduce" aria-labelledby="reproduce-title">
@@ -341,7 +346,7 @@
     <div class="stage">
       <h3>確認 ／ 便と判定理由</h3>
       <p><a href="https://driedsandwich.github.io/school-roundtrip/api/v1/default/001007_06.json">標柱別の既定比較JSON</a>を開く。MCPの <code>check_roundtrip</code> は学校を指定して呼ぶ。</p>
-      <p class="support">帰り便が空なら <code>return.reason</code> を読む。静的APIは入力変更を受け付けない。</p>
+      <p class="support">静的APIで既定の結果を読み、条件を変えた結果は画面とMCPで比べる。判定理由は <code>return.reason</code> で読む。</p>
     </div>
   </div>
   <div class="trace"><code>check_roundtrip {<wbr> "stop_id": "<span data-fact="scope.default_origin_stop_id">001007_06</span>",<wbr> "school_id": "<span data-fact="example.school_id">D110210000610</span>",<wbr> "date": "<span data-fact="scope.policy.date">2026-12-01</span>",<wbr> "school_start": "<span data-fact="scope.policy.school_start">08:30</span>",<wbr> "club_end": "<span data-fact="example.no_return_by_club_end.8.club_end">19:00</span>"<wbr> }</code></div>
@@ -354,7 +359,7 @@
   <header class="heading">
     <p class="topic">データの版</p>
     <h2 id="schedule-title">指定日のダイヤを、取得記録とたどる</h2>
-    <p class="lead">有効期間 <span data-fact="feed_period.start">2026-10-01</span>〜<span data-fact="feed_period.end">2027-09-30</span>。期間外は判定を表示しない。</p>
+    <p class="lead">この版で判定する運行日は <span data-fact="feed_period.start">2026-10-01</span>〜<span data-fact="feed_period.end">2027-09-30</span>。</p>
   </header>
   <div class="grid two">
     <div class="pane">
@@ -381,8 +386,7 @@
     <div class="stack">
       <div class="pane"><h3>誰が、いつ使うか</h3><p>中学生と保護者が、志望校や入部先を考えるとき。家の近くの標柱と始業、部活終了を入れ、学校ごとに比較する。</p></div>
       <div class="pane tint"><h3>何を見て判断するか</h3><p>「詳細」で最初と最後の帰り便を確認し、家側で降りる標柱を確かめる。徒歩時間は校地点を基準にした推計として読む。</p></div>
-      <p class="summary">区間に直通便がある場合は、実際の校門から標柱までの道順と、乗車に必要な余裕を確かめる。学校の予定と最新のダイヤで確認する。</p>
-      <p class="small">利用者が結果を読み取れたか、実通学で役立ったかの評価は未掲載。</p>
+      <p class="summary">部活の終わりを変えるたびに、学校ごとの時刻線と判定理由を読み直せる。</p>
     </div>
     <figure>
       <div class="crop phone"><img src="../submission/screens/390-after-club-end.png" width="390" height="844" alt="スマートフォンの変更後画面。条件変更ボタンと時刻線、帰り便なしの理由が並ぶ。"></div>
@@ -390,13 +394,13 @@
     </figure>
   </div>
   <footer class="sources"><div><a href="../README.md">操作手順（README）</a><a href="../submission/screens/check.json">スマートフォンの操作記録（screens/check.json）</a></div></footer>
-  <aside class="notes" aria-label="発表者メモ" hidden><h3>発表者メモ</h3><p>中学生と保護者が志望校や部活を検討する場面を想定しています。帰りの最終便と降車標柱を開き、校門からの道順と余裕を確かめる手がかりにできます。</p></aside>
+  <aside class="notes" aria-label="発表者メモ" hidden><h3>発表者メモ</h3><p>スマートフォンの収録画面では、条件を変えたあとの時刻線と判定理由を確認できます。「詳細」を開くと学校側の最終便と家側の降車標柱が分かります。</p></aside>
 </section>
 
 <section class="slide" id="quality" aria-labelledby="quality-title">
   <header class="heading">
     <p class="topic">審査基準 ／ 完成度</p>
-    <h2 id="quality-title">動く範囲と、検証した範囲が分かる</h2>
+    <h2 id="quality-title">計算の一致と画面の操作を確かめる</h2>
     <p class="lead">サイト、静的JSON API、標準入出力で動くローカルMCPを配布。</p>
   </header>
   <div class="grid three">
@@ -422,7 +426,7 @@
   <div class="grid two">
     <div class="pane tint">
       <h3>区間と時刻で理由を返す</h3>
-      <p>指定日に区間の直通便がない場合と、直通便はあるが徒歩を含めると間に合わない場合を区別する。</p>
+      <p>指定日に区間を走る直通便を調べ、部活終了から標柱までの徒歩時間と発車時刻で乗車可否を判定する。</p>
       <p class="support">ブラウザーと静的JSONで計算モジュールを共用。ローカルMCPも同じデータとモジュールを読む。</p>
     </div>
     <div class="pane">
@@ -437,7 +441,7 @@
   </div>
   <blockquote class="quote support">
     <p>「直通便はありますが、部活終了から標柱への参考徒歩を含めると乗れる便がありません。」</p>
-    <p class="small">操作頁の変更後に得たMCP応答の <code>return.reason.message_ja</code>。<code>no_trip_matches_time</code> が区間に直通便がない理由と区別される。</p>
+    <p class="small">操作頁の変更後に得たMCP応答の <code>return.reason.message_ja</code>。この応答の理由コードは <code>no_trip_matches_time</code>。</p>
   </blockquote>
   <footer class="sources"><div><a href="../README.md">再ビルド・MCP（README）</a><a href="../mcp/server.mjs">mcp/server.mjs</a><a href="https://driedsandwich.github.io/school-roundtrip/llms.txt">AI向け案内</a></div></footer>
   <aside class="notes" aria-label="発表者メモ" hidden><h3>発表者メモ</h3><p>MCPでは学校と標柱をIDで指定し、帰り便がない場合も理由とデータの版を読めます。ここに載せた理由は、操作頁と同じ条件で取得した応答です。</p></aside>
@@ -462,11 +466,18 @@
       <div class="stack support">
         <p>© 永井運輸株式会社「永井バス GTFS-JP」。GTFSデータリポジトリの固定版から運行日・標柱・直通便を計算。<br><a href="https://www.nagai-unyu.net/scheduled-bus/open-data/">提供元・ライセンス</a> ／ <a href="http://docs.gtfs-data.jp/site/kiyaku.pdf">リポジトリ利用規約</a></p>
         <p>国土交通省「国土数値情報（学校データ）」群馬県。校地点を抽出し、標柱との距離と徒歩を推計。<br><a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html">データ詳細</a> ／ <a href="https://nlftp.mlit.go.jp/ksj/other/agreement.html">ダウンロードサイト利用規約</a></p>
-        <p>両データとリポジトリの付帯データは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY</a>。出典と加工を表示。データは無保証。コードは <a href="../LICENSE">MIT</a>。</p>
+        <p>両データと付帯データは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY</a>、コードは <a href="../LICENSE">MIT</a>。</p>
       </div>
     </div>
   </div>
-  <blockquote class="quote support">「コンテンツを利用する際は出典を記載してください。」<br><span class="small">国土数値情報ダウンロードサイト利用規約より。原文と取得元はデータマニフェストに収録。</span></blockquote>
+  <blockquote class="quote support">「コンテンツを利用する際は出典を記載してください。」 <span class="small">国土数値情報ダウンロードサイト利用規約（マニフェスト収録）</span></blockquote>
+  <aside class="supplement" aria-labelledby="supplement-title">
+    <h3 id="supplement-title">補足</h3>
+    <p>今後の確かめとして、実際の校門から標柱まで歩き、校地点からの徒歩推計と乗車に必要な余裕を確かめる。</p>
+    <p>永井バスの直通便を基準に、他社便・乗り換え、当日の運行状況、降車後の道順も調べる。</p>
+    <p>中学生と保護者に使ってもらい、判定の読み取りやすさと通学の判断に役立つかを確かめる。</p>
+    <p>先行例と比較し、ダイヤ更新を担う人と更新手順を確かめる。</p>
+  </aside>
   <footer class="sources"><div><a href="../README.md">README</a><a href="../THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a><a href="../data/manifests/source-manifest.json">source-manifest.json</a><a href="https://creativecommons.org/licenses/by/4.0/legalcode.ja">ライセンス本文</a></div><span>DriedSandwich</span></footer>
   <aside class="notes" aria-label="発表者メモ" hidden><h3>発表者メモ</h3><p>サイト、静的JSON、AI向け案内はここから開けます。データの加工と利用許諾は、提供元の案内とリポジトリ内の出典記録で確認できます。</p></aside>
 </section>
