@@ -71,7 +71,7 @@ const facts = {
   scope: {
     operator: '永井運輸株式会社',
     gtfs_region: '群馬県・永井運輸の収録標柱',
-    school_selection: '提供の高校10校。P29の校地点・GTFSの標柱IDを原データと照合',
+    school_selection: `前橋・玉村周辺の高校${summary.school_count}校を対象にしています。P29の校地点とGTFSの標柱IDを原データと照合しました。`,
     default_origin_stop_id: comparison.origin.stop_id,
     default_origin: comparison.origin.stop_name + ' ' + comparison.origin.description,
     policy: comparison.conditions,

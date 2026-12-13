@@ -122,7 +122,8 @@ export async function writeOpenApi(path, data, defaults) {
     info: {
       title: '通える高校・帰れる放課後 / School Roundtrip',
       version: '1.0.0',
-      description: '永井バスの直通便と校地までの徒歩推計。静的 GET 専用。既定比較の日付・時刻の変更はブラウザー画面か MCP で行う。',
+      description: '永井バスの直通便と校地までの徒歩推計。静的 GET 専用。既定比較の日付・時刻の変更はブラウザー画面か MCP で行う。コードは MIT。データは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.ja)（永井運輸・国土交通省）。出典は各応答に記載。',
+      license: { name: 'MIT', identifier: 'MIT' },
     },
     servers: [
       { url: 'https://driedsandwich.github.io/school-roundtrip/api/v1', description: '公開 API' },

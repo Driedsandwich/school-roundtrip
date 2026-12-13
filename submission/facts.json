@@ -83,7 +83,7 @@
   "scope": {
     "operator": "永井運輸株式会社",
     "gtfs_region": "群馬県・永井運輸の収録標柱",
-    "school_selection": "提供の高校10校。P29の校地点・GTFSの標柱IDを原データと照合",
+    "school_selection": "前橋・玉村周辺の高校10校を対象にしています。P29の校地点とGTFSの標柱IDを原データと照合しました。",
     "default_origin_stop_id": "001007_06",
     "default_origin": "前橋駅 6番のりば",
     "policy": {
@@ -208,9 +208,9 @@
     "tsc_command": "npx tsc --noEmit",
     "tsc_errors": 0,
     "site_files": 541,
-    "site_bytes": 11674091,
+    "site_bytes": 11674831,
     "processed_bytes": 737112,
-    "distributed_bytes": 12411203,
+    "distributed_bytes": 12411943,
     "api_files": 405,
     "mcp_tools": 3,
     "mcp_tool_names": [

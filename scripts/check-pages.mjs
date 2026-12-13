@@ -28,7 +28,10 @@ async function get(url, { status = 200, type = mime[url.pathname.split('.').at(-
   return checked.get(url.pathname).body;
 }
 
-const htmlLinks = html => [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => match[1]);
+const htmlLinks = html => [...html.matchAll(/<(\w+)\b[^>]*?\b(href|src)="([^"]+)"/g)]
+  // Source links are opened by the reader. Check resources served by the local site.
+  .filter(([, tag, attribute, href]) => !(tag === 'a' && attribute === 'href' && href.startsWith('https://')))
+  .map(([, , , href]) => href);
 const json = async url => JSON.parse(await get(url));
 
 try {
