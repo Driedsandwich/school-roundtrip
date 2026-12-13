@@ -1,0 +1,29 @@
+# 通える高校・帰れる放課後 / School Roundtrip
+
+> 永井運輸の直通バスで、選んだ標柱から群馬県内の高校10校に始業までに着けるか、
+> 部活終了後に家側の標柱へ戻れるかを比較します。
+
+## 日本語
+
+- [API一覧](api/v1/index.json) の endpoints.default_by_stop に全標柱の既定比較ファイルがあります。
+- [学校](api/v1/schools.json) で P29 の school_id と最寄りの標柱、[停留所](api/v1/stops.json) で GTFS の stop_id を確認できます。
+- [運行日](api/v1/service-days.json) は calendar_dates の追加・削除を反映し、日ごとの service_id を収録します。
+- [前橋駅6番のりば](api/v1/default/001007_06.json) は 2026-12-01・始業08:30・部活終了18:00 の結果です。
+- return.first / return.last は乗車時刻順。wait_min は徒歩で標柱に着いた後の待ちです。home_stop_arrival は自宅近くの降車標柱の時刻です。
+- null はデータなしです。帰りの便がない場合は reason.code と reason.message_ja を読み、期間外は通学可否を判断できない旨を伝えてください。
+- 根拠として data_version、sources、conditions と evidence の school_id、stop_id、service_id、trip_id を参照してください。
+- 任意の日付・時刻は [画面](index.html) か、同梱のローカル MCP check_roundtrip で計算できます。静的 API は GET だけです。
+- 出典は永井運輸（GTFS-JP）と国土交通省（国土数値情報 P29、2023年度群馬県）。CC BY 4.0。DriedSandwich が抽出・加工。門位置は未確認で、徒歩は直線距離を用いた推計です。
+
+## English
+
+- Start with the [API index](api/v1/index.json), then follow its default_by_stop entries (GET, static JSON).
+- Resolve IDs using the [school catalog](api/v1/schools.json) and [stop catalog](api/v1/stops.json). Check dates in [service days](api/v1/service-days.json).
+- [Example](api/v1/default/001007_06.json). The defaults are 2026-12-01, 08:30 school arrival, 18:00 club end, JST.
+- Direct Nagai Bus services only. The specified pole is used for boarding in the morning. The return can use nearby poles of the same name. Home-side walking is excluded.
+- First and last return are ordered by boarding time. The walk uses distance to the campus point, an adjustable multiplier and walking speed. Gate locations are unconfirmed.
+- Null means unavailable. Explain reason.code when a leg is absent and avoid inferring feasibility outside the dataset validity period.
+- Cite data_version, sources, conditions and evidence IDs. Use the [browser](index.html) or the local MCP check_roundtrip for custom conditions.
+- Sources: Nagai Transportation GTFS-JP and MLIT National Land Numerical Information P29, Gunma, 2023. CC BY 4.0, processed by DriedSandwich.
+
+[OpenAPI 3.1](openapi.json)

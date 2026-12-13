@@ -1,0 +1,38 @@
+{
+  "name": "school-roundtrip",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "DriedSandwich",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/transit-core"
+  ],
+  "scripts": {
+    "build": "npm run build:code && node scripts/build-site.mjs",
+    "data:refresh": "node scripts/fetch-data.mjs && npm run build",
+    "test": "npm run build:code && vitest run --config vitest.config.mjs",
+    "build:code": "npm run build --workspace gtfs-core && node scripts/build-code.mjs",
+    "serve": "node scripts/serve.mjs",
+    "submission:screens": "node scripts/capture-screens.mjs",
+    "submission:figures": "node scripts/make-figures.mjs",
+    "submission:facts": "node scripts/make-facts.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fflate": "0.8.3",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@fontsource-variable/noto-sans-jp": "5.3.2",
+    "@types/node": "26.6.6",
+    "esbuild": "^0.27.0",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "3.2.6"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "engine": "Chromium",
+  "playwright": "1.66.0",
+  "entry": "/school-roundtrip/",
+  "initial": {
+    "stop_id": "001007_06",
+    "date": "2026-12-01",
+    "school_start": "08:30",
+    "club_end": "18:00"
+  },
+  "after": {
+    "club_end": "19:00",
+    "detail_school_id": "D110210000610"
+  },
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "initial": {
+        "png": "1440-initial.png",
+        "viewport_width_px": 1440,
+        "document_client_width_px": 1440,
+        "document_scroll_width_px": 1440,
+        "body_scroll_width_px": 1440,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 65
+      },
+      "after_club_end": {
+        "png": "1440-after-club-end.png",
+        "viewport_width_px": 1440,
+        "document_client_width_px": 1440,
+        "document_scroll_width_px": 1440,
+        "body_scroll_width_px": 1440,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 65
+      },
+      "expanded_walking_settings": {
+        "viewport_width_px": 1440,
+        "document_client_width_px": 1440,
+        "document_scroll_width_px": 1440,
+        "body_scroll_width_px": 1440,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 65
+      },
+      "screenshots": 2,
+      "console_or_http_errors": 0,
+      "external_requests": 0,
+      "local_json_requests": [
+        "/school-roundtrip/assets/data.json"
+      ],
+      "cookies": 0,
+      "checked_operations": [
+        "club_end",
+        "school_details",
+        "stop_name_filter",
+        "stop_selection",
+        "outside_feed_date",
+        "reset",
+        "school_start",
+        "walk_factor",
+        "walk_speed"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "initial": {
+        "png": "390-initial.png",
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 65
+      },
+      "after_club_end": {
+        "png": "390-after-club-end.png",
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 65
+      },
+      "expanded_walking_settings": {
+        "viewport_width_px": 390,
+        "document_client_width_px": 390,
+        "document_scroll_width_px": 390,
+        "body_scroll_width_px": 390,
+        "overflow_px": 0,
+        "smallest_target_height_px": 44,
+        "smallest_target_width_px": 65
+      },
+      "screenshots": 2,
+      "console_or_http_errors": 0,
+      "external_requests": 0,
+      "local_json_requests": [
+        "/school-roundtrip/assets/data.json"
+      ],
+      "cookies": 0,
+      "checked_operations": [
+        "club_end",
+        "school_details",
+        "stop_name_filter",
+        "stop_selection",
+        "outside_feed_date",
+        "reset",
+        "school_start",
+        "walk_factor",
+        "walk_speed"
+      ]
+    }
+  ],
+  "browser_version": "160.0.8195.19",
+  "overflow_390_px": 0
+}

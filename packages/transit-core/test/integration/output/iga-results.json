@@ -1,0 +1,1464 @@
+{
+  "date": "2026-11-11",
+  "feeds": {
+    "igacity": {
+      "counts": {
+        "stops": 354,
+        "routes": 17,
+        "trips": 112,
+        "stop_times": 3146,
+        "calendar": 5,
+        "calendar_dates": 61
+      },
+      "feed_version": "2026/04/01改正-見える化ver2.6h",
+      "services_on_date": [
+        "上野全日",
+        "平日",
+        "青山平日"
+      ]
+    },
+    "sancoiga": {
+      "counts": {
+        "stops": 580,
+        "routes": 19,
+        "trips": 823,
+        "stop_times": 18714,
+        "calendar": 3,
+        "calendar_dates": 6
+      },
+      "feed_version": "20261001_20261108",
+      "services_on_date": [
+        "5_1_20261001"
+      ]
+    }
+  },
+  "queries": [
+    {
+      "name": "伊賀市 行政バス: 上野市駅 ↔ 白鳳高校前（08:30 始業・17:00 部活終わり）",
+      "feed": "igacity",
+      "query": {
+        "date": "2026-11-11",
+        "home": [
+          {
+            "stop_id": "1001_01"
+          }
+        ],
+        "school": [
+          {
+            "stop_id": "1048_01"
+          },
+          {
+            "stop_id": "1048_02"
+          }
+        ],
+        "arrive_by": "08:30",
+        "depart_after": "17:00"
+      },
+      "result": {
+        "date": "2026-11-11",
+        "status": "both",
+        "status_ja": "行きも帰りも成立",
+        "outbound": {
+          "query": {
+            "date": "2026-11-11",
+            "mode": "arrive_by",
+            "time": {
+              "time": "08:30:00",
+              "sec": 30600
+            },
+            "from": [
+              {
+                "stop_id": "1001_01",
+                "walk_min": 0
+              }
+            ],
+            "to": [
+              {
+                "stop_id": "1048_01",
+                "walk_min": 0
+              },
+              {
+                "stop_id": "1048_02",
+                "walk_min": 0
+              }
+            ],
+            "limit": null
+          },
+          "found": true,
+          "reason": null,
+          "trips": [
+            {
+              "trip_id": "4上野全日_07時45分_系統151001",
+              "service_id": "上野全日",
+              "route": {
+                "route_id": "15",
+                "route_short_name": "",
+                "route_long_name": "にんまる内回り循環西コース"
+              },
+              "trip_headsign": "上野市駅",
+              "board": {
+                "stop_id": "1001_01",
+                "stop_name": "上野市駅",
+                "stop_sequence": 1,
+                "time": "07:45:00",
+                "sec": 27900
+              },
+              "alight": {
+                "stop_id": "1048_01",
+                "stop_name": "白鳳高校前",
+                "stop_sequence": 24,
+                "time": "08:18:00",
+                "sec": 29880
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "07:45:00",
+                "sec": 27900
+              },
+              "arrive_at": {
+                "time": "08:18:00",
+                "sec": 29880
+              },
+              "ride_min": 33,
+              "total_min": 33,
+              "wait_min": null,
+              "slack_min": 12
+            }
+          ],
+          "evidence": {
+            "feed_version": "2026/04/01改正-見える化ver2.6h",
+            "date": "2026-11-11",
+            "service_day_status": "ok",
+            "service_ids_active": [
+              "上野全日",
+              "平日",
+              "青山平日"
+            ],
+            "trip_ids": [
+              "4上野全日_07時45分_系統151001"
+            ],
+            "stop_ids": [
+              "1001_01",
+              "1048_01"
+            ],
+            "service_ids_used": [
+              "上野全日"
+            ],
+            "unknown_stop_ids": []
+          }
+        },
+        "return": {
+          "query": {
+            "date": "2026-11-11",
+            "mode": "depart_after",
+            "time": {
+              "time": "17:00:00",
+              "sec": 61200
+            },
+            "from": [
+              {
+                "stop_id": "1048_01",
+                "walk_min": 0
+              },
+              {
+                "stop_id": "1048_02",
+                "walk_min": 0
+              }
+            ],
+            "to": [
+              {
+                "stop_id": "1001_01",
+                "walk_min": 0
+              }
+            ],
+            "limit": null
+          },
+          "found": true,
+          "reason": null,
+          "trips": [
+            {
+              "trip_id": "4上野全日_17時15分_系統152001",
+              "service_id": "上野全日",
+              "route": {
+                "route_id": "15B",
+                "route_short_name": "",
+                "route_long_name": "にんまる内回り循環東コース"
+              },
+              "trip_headsign": "上野市駅",
+              "board": {
+                "stop_id": "1048_02",
+                "stop_name": "白鳳高校前",
+                "stop_sequence": 18,
+                "time": "17:31:00",
+                "sec": 63060
+              },
+              "alight": {
+                "stop_id": "1001_01",
+                "stop_name": "上野市駅",
+                "stop_sequence": 36,
+                "time": "17:57:00",
+                "sec": 64620
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "17:31:00",
+                "sec": 63060
+              },
+              "arrive_at": {
+                "time": "17:57:00",
+                "sec": 64620
+              },
+              "ride_min": 26,
+              "total_min": 26,
+              "wait_min": 31,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4上野全日_18時20分_系統151001",
+              "service_id": "上野全日",
+              "route": {
+                "route_id": "15",
+                "route_short_name": "",
+                "route_long_name": "にんまる内回り循環西コース"
+              },
+              "trip_headsign": "上野市駅",
+              "board": {
+                "stop_id": "1048_01",
+                "stop_name": "白鳳高校前",
+                "stop_sequence": 24,
+                "time": "18:53:00",
+                "sec": 67980
+              },
+              "alight": {
+                "stop_id": "1001_01",
+                "stop_name": "上野市駅",
+                "stop_sequence": 36,
+                "time": "19:05:00",
+                "sec": 68700
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "18:53:00",
+                "sec": 67980
+              },
+              "arrive_at": {
+                "time": "19:05:00",
+                "sec": 68700
+              },
+              "ride_min": 12,
+              "total_min": 12,
+              "wait_min": 113,
+              "slack_min": null
+            }
+          ],
+          "evidence": {
+            "feed_version": "2026/04/01改正-見える化ver2.6h",
+            "date": "2026-11-11",
+            "service_day_status": "ok",
+            "service_ids_active": [
+              "上野全日",
+              "平日",
+              "青山平日"
+            ],
+            "trip_ids": [
+              "4上野全日_17時15分_系統152001",
+              "4上野全日_18時20分_系統151001"
+            ],
+            "stop_ids": [
+              "1001_01",
+              "1048_01",
+              "1048_02"
+            ],
+            "service_ids_used": [
+              "上野全日"
+            ],
+            "unknown_stop_ids": []
+          }
+        },
+        "evidence": {
+          "feed_version": "2026/04/01改正-見える化ver2.6h",
+          "trip_ids": [
+            "4上野全日_07時45分_系統151001",
+            "4上野全日_17時15分_系統152001",
+            "4上野全日_18時20分_系統151001"
+          ],
+          "stop_ids": [
+            "1001_01",
+            "1048_01",
+            "1048_02"
+          ],
+          "service_ids_used": [
+            "上野全日"
+          ]
+        }
+      }
+    },
+    {
+      "name": "三重交通 伊賀: 名張駅東口（2 つののりば・歩き 5 分）↔ 名張青峰高校前（08:30 始業・17:00 部活終わり）",
+      "feed": "sancoiga",
+      "query": {
+        "date": "2026-11-11",
+        "home": [
+          {
+            "stop_id": "5803_1",
+            "walk_min": 5
+          },
+          {
+            "stop_id": "5803_2",
+            "walk_min": 5
+          }
+        ],
+        "school": [
+          {
+            "stop_id": "5620_1"
+          },
+          {
+            "stop_id": "5620_2"
+          }
+        ],
+        "arrive_by": "08:30",
+        "depart_after": "17:00"
+      },
+      "result": {
+        "date": "2026-11-11",
+        "status": "both",
+        "status_ja": "行きも帰りも成立",
+        "outbound": {
+          "query": {
+            "date": "2026-11-11",
+            "mode": "arrive_by",
+            "time": {
+              "time": "08:30:00",
+              "sec": 30600
+            },
+            "from": [
+              {
+                "stop_id": "5803_1",
+                "walk_min": 5
+              },
+              {
+                "stop_id": "5803_2",
+                "walk_min": 5
+              }
+            ],
+            "to": [
+              {
+                "stop_id": "5620_1",
+                "walk_min": 0
+              },
+              {
+                "stop_id": "5620_2",
+                "walk_min": 0
+              }
+            ],
+            "limit": null
+          },
+          "found": true,
+          "reason": null,
+          "trips": [
+            {
+              "trip_id": "4_1_5270111_2_1390_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5803_2",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 1,
+                "time": "08:05:00",
+                "sec": 29100
+              },
+              "alight": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "08:14:00",
+                "sec": 29640
+              },
+              "walk_from_min": 5,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "08:00:00",
+                "sec": 28800
+              },
+              "arrive_at": {
+                "time": "08:14:00",
+                "sec": 29640
+              },
+              "ride_min": 9,
+              "total_min": 14,
+              "wait_min": null,
+              "slack_min": 16
+            },
+            {
+              "trip_id": "4_1_5270111_2_1388_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5803_2",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 1,
+                "time": "07:28:00",
+                "sec": 26880
+              },
+              "alight": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "07:35:00",
+                "sec": 27300
+              },
+              "walk_from_min": 5,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "07:23:00",
+                "sec": 26580
+              },
+              "arrive_at": {
+                "time": "07:35:00",
+                "sec": 27300
+              },
+              "ride_min": 7,
+              "total_min": 12,
+              "wait_min": null,
+              "slack_min": 55
+            },
+            {
+              "trip_id": "4_1_5270111_2_1387_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5803_2",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 1,
+                "time": "07:03:00",
+                "sec": 25380
+              },
+              "alight": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "07:10:00",
+                "sec": 25800
+              },
+              "walk_from_min": 5,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "06:58:00",
+                "sec": 25080
+              },
+              "arrive_at": {
+                "time": "07:10:00",
+                "sec": 25800
+              },
+              "ride_min": 7,
+              "total_min": 12,
+              "wait_min": null,
+              "slack_min": 80
+            },
+            {
+              "trip_id": "4_1_5270111_2_1406_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5803_2",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 1,
+                "time": "06:43:00",
+                "sec": 24180
+              },
+              "alight": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "06:50:00",
+                "sec": 24600
+              },
+              "walk_from_min": 5,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "06:38:00",
+                "sec": 23880
+              },
+              "arrive_at": {
+                "time": "06:50:00",
+                "sec": 24600
+              },
+              "ride_min": 7,
+              "total_min": 12,
+              "wait_min": null,
+              "slack_min": 100
+            },
+            {
+              "trip_id": "4_1_5270212_1_1405_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5803_2",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 1,
+                "time": "06:16:00",
+                "sec": 22560
+              },
+              "alight": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "06:28:00",
+                "sec": 23280
+              },
+              "walk_from_min": 5,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "06:11:00",
+                "sec": 22260
+              },
+              "arrive_at": {
+                "time": "06:28:00",
+                "sec": 23280
+              },
+              "ride_min": 12,
+              "total_min": 17,
+              "wait_min": null,
+              "slack_min": 122
+            }
+          ],
+          "evidence": {
+            "feed_version": "20261001_20261108",
+            "date": "2026-11-11",
+            "service_day_status": "ok",
+            "service_ids_active": [
+              "5_1_20261001"
+            ],
+            "trip_ids": [
+              "4_1_5270111_2_1390_20261001",
+              "4_1_5270111_2_1388_20261001",
+              "4_1_5270111_2_1387_20261001",
+              "4_1_5270111_2_1406_20261001",
+              "4_1_5270212_1_1405_20261001"
+            ],
+            "stop_ids": [
+              "5620_1",
+              "5620_2",
+              "5803_2"
+            ],
+            "service_ids_used": [
+              "5_1_20261001"
+            ],
+            "unknown_stop_ids": []
+          }
+        },
+        "return": {
+          "query": {
+            "date": "2026-11-11",
+            "mode": "depart_after",
+            "time": {
+              "time": "17:00:00",
+              "sec": 61200
+            },
+            "from": [
+              {
+                "stop_id": "5620_1",
+                "walk_min": 0
+              },
+              {
+                "stop_id": "5620_2",
+                "walk_min": 0
+              }
+            ],
+            "to": [
+              {
+                "stop_id": "5803_1",
+                "walk_min": 5
+              },
+              {
+                "stop_id": "5803_2",
+                "walk_min": 5
+              }
+            ],
+            "limit": null
+          },
+          "found": true,
+          "reason": null,
+          "trips": [
+            {
+              "trip_id": "4_1_5270212_1_1414_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "17:02:00",
+                "sec": 61320
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "17:12:00",
+                "sec": 61920
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "17:02:00",
+                "sec": 61320
+              },
+              "arrive_at": {
+                "time": "17:17:00",
+                "sec": 62220
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 2,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_1415_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "17:42:00",
+                "sec": 63720
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "17:52:00",
+                "sec": 64320
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "17:42:00",
+                "sec": 63720
+              },
+              "arrive_at": {
+                "time": "17:57:00",
+                "sec": 64620
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 42,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_1416_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "18:02:00",
+                "sec": 64920
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "18:12:00",
+                "sec": 65520
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "18:02:00",
+                "sec": 64920
+              },
+              "arrive_at": {
+                "time": "18:17:00",
+                "sec": 65820
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 62,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_11410_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "18:22:00",
+                "sec": 66120
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "18:32:00",
+                "sec": 66720
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "18:22:00",
+                "sec": 66120
+              },
+              "arrive_at": {
+                "time": "18:37:00",
+                "sec": 67020
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 82,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_1419_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "18:42:00",
+                "sec": 67320
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "18:52:00",
+                "sec": 67920
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "18:42:00",
+                "sec": 67320
+              },
+              "arrive_at": {
+                "time": "18:57:00",
+                "sec": 68220
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 102,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_1420_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "19:02:00",
+                "sec": 68520
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "19:12:00",
+                "sec": 69120
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "19:02:00",
+                "sec": 68520
+              },
+              "arrive_at": {
+                "time": "19:17:00",
+                "sec": 69420
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 122,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_1421_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "19:22:00",
+                "sec": 69720
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "19:32:00",
+                "sec": 70320
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "19:22:00",
+                "sec": 69720
+              },
+              "arrive_at": {
+                "time": "19:37:00",
+                "sec": 70620
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 142,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270212_1_1423_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_2",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 14,
+                "time": "19:42:00",
+                "sec": 70920
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "19:52:00",
+                "sec": 71520
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "19:42:00",
+                "sec": 70920
+              },
+              "arrive_at": {
+                "time": "19:57:00",
+                "sec": 71820
+              },
+              "ride_min": 10,
+              "total_min": 15,
+              "wait_min": 162,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270111_2_1400_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "20:12:00",
+                "sec": 72720
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "20:27:00",
+                "sec": 73620
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "20:12:00",
+                "sec": 72720
+              },
+              "arrive_at": {
+                "time": "20:32:00",
+                "sec": 73920
+              },
+              "ride_min": 15,
+              "total_min": 20,
+              "wait_min": 192,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270111_2_1401_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "20:43:00",
+                "sec": 74580
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "20:58:00",
+                "sec": 75480
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "20:43:00",
+                "sec": 74580
+              },
+              "arrive_at": {
+                "time": "21:03:00",
+                "sec": 75780
+              },
+              "ride_min": 15,
+              "total_min": 20,
+              "wait_min": 223,
+              "slack_min": null
+            },
+            {
+              "trip_id": "4_1_5270111_2_1403_20261001",
+              "service_id": "5_1_20261001",
+              "route": {
+                "route_id": "4_527_20261001",
+                "route_short_name": "",
+                "route_long_name": "名張百合が丘線"
+              },
+              "trip_headsign": "05 名張駅東口",
+              "board": {
+                "stop_id": "5620_1",
+                "stop_name": "名張青峰高校前",
+                "stop_sequence": 7,
+                "time": "21:32:00",
+                "sec": 77520
+              },
+              "alight": {
+                "stop_id": "5803_1",
+                "stop_name": "名張駅東口",
+                "stop_sequence": 20,
+                "time": "21:47:00",
+                "sec": 78420
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 5,
+              "leave_at": {
+                "time": "21:32:00",
+                "sec": 77520
+              },
+              "arrive_at": {
+                "time": "21:52:00",
+                "sec": 78720
+              },
+              "ride_min": 15,
+              "total_min": 20,
+              "wait_min": 272,
+              "slack_min": null
+            }
+          ],
+          "evidence": {
+            "feed_version": "20261001_20261108",
+            "date": "2026-11-11",
+            "service_day_status": "ok",
+            "service_ids_active": [
+              "5_1_20261001"
+            ],
+            "trip_ids": [
+              "4_1_5270212_1_1414_20261001",
+              "4_1_5270212_1_1415_20261001",
+              "4_1_5270212_1_1416_20261001",
+              "4_1_5270212_1_11410_20261001",
+              "4_1_5270212_1_1419_20261001",
+              "4_1_5270212_1_1420_20261001",
+              "4_1_5270212_1_1421_20261001",
+              "4_1_5270212_1_1423_20261001",
+              "4_1_5270111_2_1400_20261001",
+              "4_1_5270111_2_1401_20261001",
+              "4_1_5270111_2_1403_20261001"
+            ],
+            "stop_ids": [
+              "5620_1",
+              "5620_2",
+              "5803_1"
+            ],
+            "service_ids_used": [
+              "5_1_20261001"
+            ],
+            "unknown_stop_ids": []
+          }
+        },
+        "evidence": {
+          "feed_version": "20261001_20261108",
+          "trip_ids": [
+            "4_1_5270111_2_1390_20261001",
+            "4_1_5270111_2_1388_20261001",
+            "4_1_5270111_2_1387_20261001",
+            "4_1_5270111_2_1406_20261001",
+            "4_1_5270212_1_1405_20261001",
+            "4_1_5270212_1_1414_20261001",
+            "4_1_5270212_1_1415_20261001",
+            "4_1_5270212_1_1416_20261001",
+            "4_1_5270212_1_11410_20261001",
+            "4_1_5270212_1_1419_20261001",
+            "4_1_5270212_1_1420_20261001",
+            "4_1_5270212_1_1421_20261001",
+            "4_1_5270212_1_1423_20261001",
+            "4_1_5270111_2_1400_20261001",
+            "4_1_5270111_2_1401_20261001",
+            "4_1_5270111_2_1403_20261001"
+          ],
+          "stop_ids": [
+            "5620_1",
+            "5620_2",
+            "5803_1",
+            "5803_2"
+          ],
+          "service_ids_used": [
+            "5_1_20261001"
+          ]
+        }
+      }
+    },
+    {
+      "name": "伊賀市 行政バス: 青山町駅前 ↔ 青山複合施設アオーネ（08:30 始業・17:00 部活終わり）",
+      "feed": "igacity",
+      "query": {
+        "date": "2026-11-11",
+        "home": [
+          {
+            "stop_id": "6001_01"
+          }
+        ],
+        "school": [
+          {
+            "stop_id": "6074_01"
+          }
+        ],
+        "arrive_by": "08:30",
+        "depart_after": "17:00"
+      },
+      "result": {
+        "date": "2026-11-11",
+        "status": "both",
+        "status_ja": "行きも帰りも成立",
+        "outbound": {
+          "query": {
+            "date": "2026-11-11",
+            "mode": "arrive_by",
+            "time": {
+              "time": "08:30:00",
+              "sec": 30600
+            },
+            "from": [
+              {
+                "stop_id": "6001_01",
+                "walk_min": 0
+              }
+            ],
+            "to": [
+              {
+                "stop_id": "6074_01",
+                "walk_min": 0
+              }
+            ],
+            "limit": null
+          },
+          "found": true,
+          "reason": null,
+          "trips": [
+            {
+              "trip_id": "9青山平日_07時36分_系統632002",
+              "service_id": "青山平日",
+              "route": {
+                "route_id": "63",
+                "route_short_name": "",
+                "route_long_name": "青山行政バス 霧生線"
+              },
+              "trip_headsign": "青山複合施設アオーネ",
+              "board": {
+                "stop_id": "6001_01",
+                "stop_name": "青山町駅前",
+                "stop_sequence": 25,
+                "time": "08:11:00",
+                "sec": 29460
+              },
+              "alight": {
+                "stop_id": "6074_01",
+                "stop_name": "青山複合施設アオーネ",
+                "stop_sequence": 26,
+                "time": "08:13:00",
+                "sec": 29580
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "08:11:00",
+                "sec": 29460
+              },
+              "arrive_at": {
+                "time": "08:13:00",
+                "sec": 29580
+              },
+              "ride_min": 2,
+              "total_min": 2,
+              "wait_min": null,
+              "slack_min": 17
+            },
+            {
+              "trip_id": "9青山平日_07時40分_系統622003",
+              "service_id": "青山平日",
+              "route": {
+                "route_id": "62",
+                "route_short_name": "",
+                "route_long_name": "青山行政バス 滝線"
+              },
+              "trip_headsign": "青山町駅前",
+              "board": {
+                "stop_id": "6001_01",
+                "stop_name": "青山町駅前",
+                "stop_sequence": 24,
+                "time": "08:11:00",
+                "sec": 29460
+              },
+              "alight": {
+                "stop_id": "6074_01",
+                "stop_name": "青山複合施設アオーネ",
+                "stop_sequence": 25,
+                "time": "08:13:00",
+                "sec": 29580
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "08:11:00",
+                "sec": 29460
+              },
+              "arrive_at": {
+                "time": "08:13:00",
+                "sec": 29580
+              },
+              "ride_min": 2,
+              "total_min": 2,
+              "wait_min": null,
+              "slack_min": 17
+            },
+            {
+              "trip_id": "9青山平日_07時28分_系統602002",
+              "service_id": "青山平日",
+              "route": {
+                "route_id": "60",
+                "route_short_name": "",
+                "route_long_name": "青山行政バス 高尾線"
+              },
+              "trip_headsign": "青山複合施設アオーネ",
+              "board": {
+                "stop_id": "6001_01",
+                "stop_name": "青山町駅前",
+                "stop_sequence": 35,
+                "time": "08:10:00",
+                "sec": 29400
+              },
+              "alight": {
+                "stop_id": "6074_01",
+                "stop_name": "青山複合施設アオーネ",
+                "stop_sequence": 36,
+                "time": "08:12:00",
+                "sec": 29520
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "08:10:00",
+                "sec": 29400
+              },
+              "arrive_at": {
+                "time": "08:12:00",
+                "sec": 29520
+              },
+              "ride_min": 2,
+              "total_min": 2,
+              "wait_min": null,
+              "slack_min": 18
+            }
+          ],
+          "evidence": {
+            "feed_version": "2026/04/01改正-見える化ver2.6h",
+            "date": "2026-11-11",
+            "service_day_status": "ok",
+            "service_ids_active": [
+              "上野全日",
+              "平日",
+              "青山平日"
+            ],
+            "trip_ids": [
+              "9青山平日_07時36分_系統632002",
+              "9青山平日_07時40分_系統622003",
+              "9青山平日_07時28分_系統602002"
+            ],
+            "stop_ids": [
+              "6001_01",
+              "6074_01"
+            ],
+            "service_ids_used": [
+              "青山平日"
+            ],
+            "unknown_stop_ids": []
+          }
+        },
+        "return": {
+          "query": {
+            "date": "2026-11-11",
+            "mode": "depart_after",
+            "time": {
+              "time": "17:00:00",
+              "sec": 61200
+            },
+            "from": [
+              {
+                "stop_id": "6074_01",
+                "walk_min": 0
+              }
+            ],
+            "to": [
+              {
+                "stop_id": "6001_01",
+                "walk_min": 0
+              }
+            ],
+            "limit": null
+          },
+          "found": true,
+          "reason": null,
+          "trips": [
+            {
+              "trip_id": "9青山平日_17時50分_系統631002",
+              "service_id": "青山平日",
+              "route": {
+                "route_id": "63",
+                "route_short_name": "",
+                "route_long_name": "青山行政バス 霧生線"
+              },
+              "trip_headsign": "霧生上出",
+              "board": {
+                "stop_id": "6074_01",
+                "stop_name": "青山複合施設アオーネ",
+                "stop_sequence": 1,
+                "time": "17:50:00",
+                "sec": 64200
+              },
+              "alight": {
+                "stop_id": "6001_01",
+                "stop_name": "青山町駅前",
+                "stop_sequence": 2,
+                "time": "17:52:00",
+                "sec": 64320
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "17:50:00",
+                "sec": 64200
+              },
+              "arrive_at": {
+                "time": "17:52:00",
+                "sec": 64320
+              },
+              "ride_min": 2,
+              "total_min": 2,
+              "wait_min": 50,
+              "slack_min": null
+            },
+            {
+              "trip_id": "9青山平日_17時53分_系統601002",
+              "service_id": "青山平日",
+              "route": {
+                "route_id": "60",
+                "route_short_name": "",
+                "route_long_name": "青山行政バス 高尾線"
+              },
+              "trip_headsign": "高尾",
+              "board": {
+                "stop_id": "6074_01",
+                "stop_name": "青山複合施設アオーネ",
+                "stop_sequence": 1,
+                "time": "17:53:00",
+                "sec": 64380
+              },
+              "alight": {
+                "stop_id": "6001_01",
+                "stop_name": "青山町駅前",
+                "stop_sequence": 2,
+                "time": "17:55:00",
+                "sec": 64500
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "17:53:00",
+                "sec": 64380
+              },
+              "arrive_at": {
+                "time": "17:55:00",
+                "sec": 64500
+              },
+              "ride_min": 2,
+              "total_min": 2,
+              "wait_min": 53,
+              "slack_min": null
+            },
+            {
+              "trip_id": "9青山平日_17時56分_系統621002",
+              "service_id": "青山平日",
+              "route": {
+                "route_id": "62",
+                "route_short_name": "",
+                "route_long_name": "青山行政バス 滝線"
+              },
+              "trip_headsign": "滝",
+              "board": {
+                "stop_id": "6074_01",
+                "stop_name": "青山複合施設アオーネ",
+                "stop_sequence": 6,
+                "time": "18:07:00",
+                "sec": 65220
+              },
+              "alight": {
+                "stop_id": "6001_01",
+                "stop_name": "青山町駅前",
+                "stop_sequence": 7,
+                "time": "18:09:00",
+                "sec": 65340
+              },
+              "walk_from_min": 0,
+              "walk_to_min": 0,
+              "leave_at": {
+                "time": "18:07:00",
+                "sec": 65220
+              },
+              "arrive_at": {
+                "time": "18:09:00",
+                "sec": 65340
+              },
+              "ride_min": 2,
+              "total_min": 2,
+              "wait_min": 67,
+              "slack_min": null
+            }
+          ],
+          "evidence": {
+            "feed_version": "2026/04/01改正-見える化ver2.6h",
+            "date": "2026-11-11",
+            "service_day_status": "ok",
+            "service_ids_active": [
+              "上野全日",
+              "平日",
+              "青山平日"
+            ],
+            "trip_ids": [
+              "9青山平日_17時50分_系統631002",
+              "9青山平日_17時53分_系統601002",
+              "9青山平日_17時56分_系統621002"
+            ],
+            "stop_ids": [
+              "6001_01",
+              "6074_01"
+            ],
+            "service_ids_used": [
+              "青山平日"
+            ],
+            "unknown_stop_ids": []
+          }
+        },
+        "evidence": {
+          "feed_version": "2026/04/01改正-見える化ver2.6h",
+          "trip_ids": [
+            "9青山平日_07時36分_系統632002",
+            "9青山平日_07時40分_系統622003",
+            "9青山平日_07時28分_系統602002",
+            "9青山平日_17時50分_系統631002",
+            "9青山平日_17時53分_系統601002",
+            "9青山平日_17時56分_系統621002"
+          ],
+          "stop_ids": [
+            "6001_01",
+            "6074_01"
+          ],
+          "service_ids_used": [
+            "青山平日"
+          ]
+        }
+      }
+    }
+  ]
+}

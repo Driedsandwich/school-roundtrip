@@ -1,0 +1,109 @@
+# 通える高校・帰れる放課後
+
+高校を選ぶ中学生と保護者が、自宅近くの停留所から始業に間に合う便と、部活のあとに帰れる便を高校ごとに比べる作品です。群馬県の前橋・玉村周辺にある高校10校と、永井運輸の静的ダイヤを対象にしています。朝には通えても、部活後に間に合う帰り便がなくなる条件を、一日の時刻線で確認できます。
+
+## 画面を使う
+
+`site/` はそのまま静的配信できます。GitHub Pages のプロジェクトサイトのような下の階層でも、同じフォルダ構成で動きます。公開サイトを開く人はブラウザーだけで使えます。手元でHTTP配信するときは Node.js 20 以上で次を実行します。依存パッケージの導入やビルドは不要です。
+
+```sh
+npm run serve
+```
+
+[ローカル画面](http://127.0.0.1:8080/school-roundtrip/)の「部活終了」を **18:00 → 19:00** に変えると、既定の前橋駅6番のりばでは、前橋市立前橋高校の帰りが **18:52発** から **帰りの便なし** に変わります。「詳細」でその日の最終便と判定理由を確認できます。
+
+- 自宅近くの停留所名を入力し、絞り込まれた候補から行きに使う標柱を選びます。同じ名前の標柱は、のりばや行先の説明で区別します。
+- 日付、始業（学校に着いていたい時刻）、部活終了の時刻を変えるとその場で再計算します。「徒歩の推計」で係数と速さを変更できます。
+- 帰り便の太い帯は最初に乗れる便です。破線は帰りの便がないか、期間外で判定に使えるデータがないことを示します。各校の「詳細」で朝に乗る最後の便、最初と最後の帰り便、降車標柱、計算の根拠をまとめて確認できます。
+
+ブラウザーは同じサイトの静的ファイルを読み、入力をブラウザー内で計算します。Cookie、アクセス解析、入力送信、外部フォント配信、地図タイルは使いません。
+
+## 計算の範囲
+
+- **永井バスの直通便だけ**を検索します。GTFS の `calendar` と `calendar_dates` を使い、その日に運行するサービスに限定します。便の停車順と乗降可否を確認します。乗り換え、他社交通、リアルタイムの運休・遅延は対象外です。
+- 行きは選んだ標柱から乗ります。帰りは同じ名前で選んだ標柱から直線150 m以内の標柱でも降りられます。自宅側の徒歩は0分扱いです。画面の「帰宅」は家側の標柱に着く時刻です。「帰りの便なし」の数は、朝の便が成立するかどうかとは別に集計します。
+- 学校側は提供された候補表の最寄り標柱を使います。校地の点に最も近い標柱と、その標柱から500 m以内の同名標柱です。通常利用する門の座標を確定できた学校は0校です。
+- 学校側の徒歩は **校地点までの直線距離 × 係数 ÷ 歩く速さ** の推計値です。直線距離は球面距離を0.1 mまで記録し、徒歩は秒に丸めます。既定は係数1.3、速さ80 m/分で、画面と MCP で変更できます。門、歩道や横断、信号、坂、余分な待ち時間は含めません。
+- 行きは徒歩後の校地到着が始業以前の便から、発車が最も遅いものを選びます。余裕は校地到着から始業までです。帰りは部活終了と同時に校地を出て、徒歩後に乗車できる便を、発車時刻で最初と最後に分けます。待ちは標柱への参考到着から発車までです。ちょうどの時刻も含めます。
+- 有効期間は **2026-10-01〜2027-09-30** です。期間外は「データなし」と表示します。学校の授業日や部活動の実際の終了時刻は入力する人が確認してください。
+
+## 読むだけの API
+
+[一覧](site/api/v1/index.json)に全標柱の比較ファイルがあります。すべて静的 JSON、GET のみです。[OpenAPI 3.1](site/openapi.json)と[AI 向け案内（日・英）](site/llms.txt)も同梱しています。
+
+| パス（`site/api/v1/` から） | 内容 |
+| --- | --- |
+| `index.json` | API と標柱別ファイルの一覧 |
+| `schools.json` | 高校10校の校地の座標、最寄り標柱と距離 |
+| `stops.json` | GTFS 全401標柱のID、座標、のりば等、帰りの候補ID |
+| `service-days.json` | 全365日の運行区分、例外、対象便数 |
+| `default/<stop_id>.json` | 各標柱から10校への既定比較。2026-12-01、08:30始業、18:00部活終了 |
+
+API は日時をクエリで受け取りません。応答には取得時刻・SHA-256 の先頭12桁・出典・計算条件・根拠IDが付きます。結果の `outbound.trip`、`return.first`、`return.last` が `null` のときは対応する `reason` を見ます。朝夕の条件を変更した比較はブラウザーで実行できます。時刻は日本時間の運行日基準です。
+
+## MCP
+
+`npm ci` の後、`node mcp/server.mjs` で起動する標準入出力のMCPです。同梱のデータとブラウザーと同じモジュールで計算します。
+
+| 道具 | 入力と出力 |
+| --- | --- |
+| `list_schools` | 引数なし。学校ID、校地の座標、最寄り標柱 |
+| `find_stops` | `name`（停留所名の一部）。一致する標柱とそのID |
+| `check_roundtrip` | `stop_id`、`school_id`、`date`、`school_start`、`club_end`。任意で `walk_factor`、`walk_speed_m_min`。1校分の結果と根拠 |
+
+例の入力は `{"stop_id":"001007_06","school_id":"D110210000610","date":"2026-12-01","school_start":"08:30","club_end":"19:00"}` です。MCP サーバーが使う道具はローカルの読み取りだけです。
+
+Claude Desktop の `claude_desktop_config.json` の設定例です。Node とリポジトリの絶対パスを環境に合わせてください。[MCP SDK の設定例](https://py.sdk.modelcontextprotocol.io/get-started/real-host/)
+
+```json
+{
+  "mcpServers": {
+    "school-roundtrip": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/school-roundtrip/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+## データの出典と加工
+
+- バスは © 永井運輸株式会社「永井バス GTFS-JP」。提供者は「ライセンス：CC BY4.0」と明記しています。GTFSデータリポジトリの固定UIDで2026-12-13に取得し、時刻表の必要項目の抽出、帰り標柱候補の付与、運行日・往復の計算をDriedSandwichが行いました。[提供者のライセンス](https://www.nagai-unyu.net/scheduled-bus/open-data/) ／ [配信元利用規約](http://docs.gtfs-data.jp/site/kiyaku.pdf)
+- 学校位置は国土交通省「国土数値情報（学校データ）2023年度・群馬県」。個別ページの許諾は「オープンデータ（CC_BY_4.0）」。提供された高校10校の座標・最寄り標柱を原データと照合し、国土数値情報を加工してDriedSandwichが作成しました。[P29 データ詳細](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-P29-2023.html) ／ [サイト利用規約](https://nlftp.mlit.go.jp/ksj/other/agreement.html)
+- 両データには CC BY 4.0 の無保証条項が適用されます。実際に利用する際は最新のダイヤと学校の案内を確認してください。[CC BY 4.0 ライセンス本文](https://creativecommons.org/licenses/by/4.0/legalcode.ja)
+
+原データの取得URL・日時・バイト数・完全なSHA-256・規約引用は [データマニフェスト](data/manifests/source-manifest.json) にあります。コードは [MIT](LICENSE)。データと依存ライブラリの条件は [第三者表示](THIRD_PARTY_NOTICES.md) を参照してください。
+
+## 再現と確認
+
+```sh
+npm ci
+npm test
+npx tsc --noEmit
+npm run data:refresh
+```
+
+- `npm test` は計算の芯の単体試験に加え、ブラウザーが使うモジュールと比較JSON 401件の完全一致、GTFSの件数、365日分の運行日と判定、MCPの道具一覧と呼び出しを検査します。芯に同梱の伊賀の結合試験は別データを使う任意の試験です。
+- `npm run data:refresh` は指定URLから固定版のZIPを `.work/raw/` に取得し、SHA-256 を検証してからマニフェスト・加工済みデータ・APIを再生成します。元ZIPとnpmキャッシュは配布物に含みません。前回取得した版・日時で再ビルドするときは `npm run build` を使います。
+- `src/compare.mjs` と `packages/transit-core` をまとめたブラウザー用モジュールで、静的 API も生成します。配布時に `data/processed/dataset.json` と `site/assets/data.json` の同一性を検査します。
+
+## 説明資料用の素材
+
+[実測値](submission/facts.json)には、データの行数・属性数、平日の運行日数、全4,010組のうち既定条件で帰りの便がない組数、試験結果があります。祝日などを含む暦上の月〜金の運行日数と、運行区分「平日」が有効な日数をそれぞれ収録しています。
+
+- [1440pxの初期画面](submission/screens/1440-initial.png) ／ [操作後](submission/screens/1440-after-club-end.png)
+- [390pxの初期画面](submission/screens/390-initial.png) ／ [操作後](submission/screens/390-after-club-end.png) ／ [はみ出しと操作の検査](submission/screens/check.json)
+- [10校の時刻線](submission/figures/school-timelines.svg) ／ [部活終了を遅くしたときの折れ線](submission/figures/no-return-by-club-end.svg)
+
+画面を撮り直す場合は Playwright の Chromium を使用します。下記はブラウザーの保存先を作業フォルダ内に指定する例です。SVGと実測値は同じデータから再生成できます。
+
+```sh
+npm run build:code
+export PLAYWRIGHT_BROWSERS_PATH="$PWD/.work/playwright"
+npx playwright install chromium --only-shell
+npm run submission:screens
+npm run submission:figures
+npm run submission:facts
+```
+
+アーバンデータチャレンジ2026の公式募集要領の本応募締切は「2026年12月27日(日) 23:59 まで」です。本応募フォームの実行環境と提出サイトの維持条件は提供原文に基づきました。フォーム自体は未確認です。[作品募集要領](https://urbandata-challenge.jp/udc2026_entry) ／ [本応募方法のお知らせ](https://urbandata-challenge.jp/news/2026apply)

@@ -1,0 +1,4 @@
+service_id,date,exception_type
+WD,20261103,2
+HD,20261103,1
+WD,20261231,2

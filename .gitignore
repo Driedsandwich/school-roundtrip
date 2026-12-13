@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+.work/
+packages/transit-core/dist/
+packages/transit-core/data/
+
+.npmrc

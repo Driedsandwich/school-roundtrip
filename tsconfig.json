@@ -1,0 +1,4 @@
+{
+  "extends": "./packages/transit-core/tsconfig.json",
+  "include": ["packages/transit-core/src/**/*.ts", "packages/transit-core/test/**/*.ts"]
+}

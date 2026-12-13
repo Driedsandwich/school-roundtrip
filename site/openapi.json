@@ -1,0 +1,1271 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "通える高校・帰れる放課後 / School Roundtrip",
+    "version": "1.0.0",
+    "description": "永井バスの直通便と校地までの徒歩推計。静的 GET 専用。既定比較の日付・時刻の変更はブラウザー画面か MCP で行う。"
+  },
+  "servers": [
+    {
+      "url": "./api/v1",
+      "description": "openapi.json からの相対パス"
+    }
+  ],
+  "paths": {
+    "/index.json": {
+      "get": {
+        "summary": "APIと標柱別ファイルの一覧",
+        "responses": {
+          "200": {
+            "description": "この版の静的 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schools.json": {
+      "get": {
+        "summary": "高校と最寄りの標柱",
+        "responses": {
+          "200": {
+            "description": "この版の静的 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schools"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops.json": {
+      "get": {
+        "summary": "GTFSの全標柱",
+        "responses": {
+          "200": {
+            "description": "この版の静的 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stops"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/service-days.json": {
+      "get": {
+        "summary": "運行日と適用サービスID",
+        "responses": {
+          "200": {
+            "description": "この版の静的 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceDays"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/default/{stop_id}.json": {
+      "get": {
+        "summary": "2026-12-01、始業 08:30、部活終了 18:00 の比較",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "stop_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "example": "001007_06",
+            "description": "index.json または stops.json の stop_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "この版の静的 JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Envelope": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "data_version": {
+            "type": "object",
+            "properties": {
+              "gtfs": {
+                "type": "object",
+                "properties": {
+                  "retrieved_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "sha256_prefix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "retrieved_at",
+                  "sha256_prefix"
+                ]
+              },
+              "p29": {
+                "type": "object",
+                "properties": {
+                  "retrieved_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "sha256_prefix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "retrieved_at",
+                  "sha256_prefix"
+                ]
+              },
+              "candidates_sha256_prefix": {
+                "type": "string"
+              },
+              "feed_version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "gtfs",
+              "p29",
+              "candidates_sha256_prefix",
+              "feed_version"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "uid": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "source_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "attribution": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                },
+                "license_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "terms_urls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "url",
+                "source_url",
+                "attribution",
+                "license",
+                "license_url",
+                "terms_urls"
+              ]
+            }
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "school_start": {
+                "type": "string"
+              },
+              "club_end": {
+                "type": "string"
+              },
+              "walk_factor": {
+                "type": "number"
+              },
+              "walk_speed_m_min": {
+                "type": "number"
+              },
+              "mode": {
+                "const": "direct_only"
+              },
+              "timezone": {
+                "const": "Asia/Tokyo"
+              },
+              "stop_id": {
+                "type": "string"
+              },
+              "return_stop_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "date",
+              "school_start",
+              "club_end",
+              "walk_factor",
+              "walk_speed_m_min",
+              "mode",
+              "timezone"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "school_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stop_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "service_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "table_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "source_ids"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "model_version",
+          "data_version",
+          "sources",
+          "conditions",
+          "evidence"
+        ]
+      },
+      "Stop": {
+        "type": "object",
+        "properties": {
+          "stop_id": {
+            "type": "string"
+          },
+          "stop_name": {
+            "type": "string"
+          },
+          "stop_lat": {
+            "type": "number"
+          },
+          "stop_lon": {
+            "type": "number"
+          },
+          "location_type": {
+            "type": "integer"
+          },
+          "parent_station": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "platform_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "return_stop_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "stop_id",
+          "stop_name",
+          "stop_lat",
+          "stop_lon",
+          "location_type",
+          "parent_station",
+          "description",
+          "platform_code",
+          "return_stop_ids"
+        ]
+      },
+      "School": {
+        "type": "object",
+        "properties": {
+          "school_id": {
+            "type": "string"
+          },
+          "school_name": {
+            "type": "string"
+          },
+          "short_name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "gate_coordinates": {
+            "type": "null"
+          },
+          "nearest_poles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stop_id": {
+                  "type": "string"
+                },
+                "stop_name": {
+                  "type": "string"
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "distance_m": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "stop_id",
+                "stop_name",
+                "description",
+                "latitude",
+                "longitude",
+                "distance_m"
+              ]
+            }
+          }
+        },
+        "required": [
+          "school_id",
+          "school_name",
+          "short_name",
+          "address",
+          "latitude",
+          "longitude",
+          "gate_coordinates",
+          "nearest_poles"
+        ]
+      },
+      "ServiceDay": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "weekday": {
+            "type": "string"
+          },
+          "in_feed_period": {
+            "type": "boolean"
+          },
+          "feed_period": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "end": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "start",
+              "end"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "no_service",
+              "out_of_feed_period"
+            ]
+          },
+          "service_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "basis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "service_id": {
+                  "type": "string"
+                },
+                "by": {
+                  "enum": [
+                    "calendar",
+                    "calendar_dates_added"
+                  ]
+                }
+              },
+              "required": [
+                "service_id",
+                "by"
+              ]
+            }
+          },
+          "removed_by_calendar_dates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "feed_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "feed_version"
+            ]
+          },
+          "trip_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "weekday",
+          "in_feed_period",
+          "feed_period",
+          "status",
+          "service_ids",
+          "basis",
+          "removed_by_calendar_dates",
+          "evidence"
+        ]
+      },
+      "StopAtTime": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "sec": {
+            "type": "integer"
+          },
+          "stop_id": {
+            "type": "string"
+          },
+          "stop_name": {
+            "type": "string"
+          },
+          "stop_sequence": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "time",
+          "sec",
+          "stop_id",
+          "stop_name",
+          "stop_sequence"
+        ]
+      },
+      "OutboundTrip": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string"
+          },
+          "service_id": {
+            "type": "string"
+          },
+          "route_id": {
+            "type": "string"
+          },
+          "route_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "headsign": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "board": {
+            "$ref": "#/components/schemas/StopAtTime"
+          },
+          "alight": {
+            "$ref": "#/components/schemas/StopAtTime"
+          },
+          "walk_sec": {
+            "type": "integer"
+          },
+          "school_arrival": {
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string"
+              },
+              "sec": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "time",
+              "sec"
+            ]
+          },
+          "slack_min": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "trip_id",
+          "service_id",
+          "route_id",
+          "route_name",
+          "headsign",
+          "board",
+          "alight",
+          "walk_sec",
+          "school_arrival",
+          "slack_min"
+        ]
+      },
+      "ReturnTrip": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string"
+          },
+          "service_id": {
+            "type": "string"
+          },
+          "route_id": {
+            "type": "string"
+          },
+          "route_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "headsign": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "board": {
+            "$ref": "#/components/schemas/StopAtTime"
+          },
+          "alight": {
+            "$ref": "#/components/schemas/StopAtTime"
+          },
+          "walk_sec": {
+            "type": "integer"
+          },
+          "ready_at_stop": {
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "string"
+              },
+              "sec": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "time",
+              "sec"
+            ]
+          },
+          "wait_min": {
+            "type": "number"
+          },
+          "home_stop_arrival": {
+            "$ref": "#/components/schemas/StopAtTime"
+          }
+        },
+        "required": [
+          "trip_id",
+          "service_id",
+          "route_id",
+          "route_name",
+          "headsign",
+          "board",
+          "alight",
+          "walk_sec",
+          "ready_at_stop",
+          "wait_min",
+          "home_stop_arrival"
+        ]
+      },
+      "SchoolResult": {
+        "type": "object",
+        "properties": {
+          "school_id": {
+            "type": "string"
+          },
+          "school_name": {
+            "type": "string"
+          },
+          "outbound": {
+            "type": "object",
+            "properties": {
+              "trip": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/OutboundTrip"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "out_of_feed_period",
+                          "no_service_on_date",
+                          "no_trip_serves_stops",
+                          "no_trip_matches_time"
+                        ]
+                      },
+                      "message_ja": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message_ja"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "trip",
+              "reason"
+            ]
+          },
+          "return": {
+            "type": "object",
+            "properties": {
+              "first": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReturnTrip"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "last": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReturnTrip"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "out_of_feed_period",
+                          "no_service_on_date",
+                          "no_trip_serves_stops",
+                          "no_trip_matches_time"
+                        ]
+                      },
+                      "message_ja": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "message_ja"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "earlier_last": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "trip_id": {
+                        "type": "string"
+                      },
+                      "service_id": {
+                        "type": "string"
+                      },
+                      "route_id": {
+                        "type": "string"
+                      },
+                      "board": {
+                        "$ref": "#/components/schemas/StopAtTime"
+                      }
+                    },
+                    "required": [
+                      "trip_id",
+                      "service_id",
+                      "route_id",
+                      "board"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "first",
+              "last",
+              "reason",
+              "earlier_last"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "school_id": {
+                "type": "string"
+              },
+              "outbound_stop_id": {
+                "type": "string"
+              },
+              "return_stop_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "school_poles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "stop_id": {
+                      "type": "string"
+                    },
+                    "walk_sec": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "stop_id",
+                    "walk_sec"
+                  ]
+                }
+              },
+              "service_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "trip_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "school_id",
+              "outbound_stop_id",
+              "return_stop_ids",
+              "school_poles",
+              "service_ids",
+              "trip_ids"
+            ]
+          }
+        },
+        "required": [
+          "school_id",
+          "school_name",
+          "outbound",
+          "return",
+          "evidence"
+        ]
+      },
+      "Comparison": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "origin": {
+                "type": "object",
+                "properties": {
+                  "stop_id": {
+                    "type": "string"
+                  },
+                  "stop_name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "stop_id",
+                  "stop_name",
+                  "description"
+                ]
+              },
+              "service_day": {
+                "$ref": "#/components/schemas/ServiceDay"
+              },
+              "results": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SchoolResult"
+                }
+              },
+              "summary": {
+                "type": "object",
+                "properties": {
+                  "school_count": {
+                    "type": "integer"
+                  },
+                  "outbound_count": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "roundtrip_count": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "no_return_count": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "school_count",
+                  "outbound_count",
+                  "roundtrip_count",
+                  "no_return_count"
+                ]
+              }
+            },
+            "required": [
+              "origin",
+              "service_day",
+              "results",
+              "summary"
+            ]
+          }
+        ]
+      },
+      "Catalog": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "endpoints": {
+                "type": "object",
+                "properties": {
+                  "index": {
+                    "type": "string"
+                  },
+                  "schools": {
+                    "type": "string"
+                  },
+                  "stops": {
+                    "type": "string"
+                  },
+                  "service_days": {
+                    "type": "string"
+                  },
+                  "openapi": {
+                    "type": "string"
+                  },
+                  "llms": {
+                    "type": "string"
+                  },
+                  "default_by_stop": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "stop_id": {
+                          "type": "string"
+                        },
+                        "href": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "stop_id",
+                        "href"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "index",
+                  "schools",
+                  "stops",
+                  "service_days",
+                  "openapi",
+                  "llms",
+                  "default_by_stop"
+                ]
+              }
+            },
+            "required": [
+              "endpoints"
+            ]
+          }
+        ]
+      },
+      "Schools": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "schools": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/School"
+                }
+              }
+            },
+            "required": [
+              "schools"
+            ]
+          }
+        ]
+      },
+      "Stops": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "stops": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Stop"
+                }
+              }
+            },
+            "required": [
+              "stops"
+            ]
+          }
+        ]
+      },
+      "ServiceDays": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "end": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ]
+              },
+              "statistics": {
+                "type": "object",
+                "properties": {
+                  "period_days": {
+                    "type": "integer"
+                  },
+                  "mon_fri_with_service": {
+                    "type": "integer"
+                  },
+                  "weekday_timetable_days": {
+                    "type": "integer"
+                  },
+                  "review_period": {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "end": {
+                        "type": "string",
+                        "format": "date"
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end"
+                    ]
+                  },
+                  "review_mon_fri_with_service": {
+                    "type": "integer"
+                  },
+                  "review_weekday_timetable_days": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "period_days",
+                  "mon_fri_with_service",
+                  "weekday_timetable_days",
+                  "review_period",
+                  "review_mon_fri_with_service",
+                  "review_weekday_timetable_days"
+                ]
+              },
+              "days": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ServiceDay"
+                }
+              }
+            },
+            "required": [
+              "period",
+              "statistics",
+              "days"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "x-data-version": {
+    "gtfs": {
+      "retrieved_at": "2026-12-13T00:23:42.293Z",
+      "sha256_prefix": "f432a908283b"
+    },
+    "p29": {
+      "retrieved_at": "2026-12-13T00:23:41.853Z",
+      "sha256_prefix": "0f820e74848c"
+    },
+    "candidates_sha256_prefix": "e6893cbdf4a8",
+    "feed_version": "20261001_2026年10月01日（永井バス補助路線・2026年10月ダイヤ対応） その筋屋 1.722"
+  }
+}
