@@ -17,9 +17,9 @@
 | 掲載箇所 | 資料での書き方 | 照合先 | 根拠の値 |
 | --- | --- | --- | --- |
 | 1 | 11頁 | [資料の参照先](index.html#access) | `11` |
-| 1 | 前橋駅北口 6番のりば | [SOURCES.md L50](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
+| 1 | 前橋駅北口 6番のりば | [SOURCES.md L52](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
 | 1 | 19:30 | facts.json · `example.no_return_by_club_end.10.club_end` | `19:30` |
-| 1 | 前橋駅北口 6番のりば | [SOURCES.md L50](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
+| 1 | 前橋駅北口 6番のりば | [SOURCES.md L52](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
 | 1 | 18:00 | facts.json · `scope.policy.club_end` | `18:00` |
 | 1 | 19:30 | facts.json · `example.no_return_by_club_end.10.club_end` | `19:30` |
 | 1 | 2026-12-01 | facts.json · `scope.policy.date` | `2026-12-01` |
@@ -42,7 +42,7 @@
 | 2 | 864件 | [SOURCES.md L15](SOURCES.md#maebashi-fare) | `864件` |
 | 2 | 11頁 | [資料の参照先](index.html#access) | `11` |
 | 2 | 2025年 | [SOURCES.md L9](SOURCES.md#maebashi-year) | `2025年公表` |
-| 3 | 前橋駅北口 6番のりば | [SOURCES.md L50](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
+| 3 | 前橋駅北口 6番のりば | [SOURCES.md L52](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
 | 3 | 2026-12-01 | facts.json · `scope.policy.date` | `2026-12-01` |
 | 3 | 08:30 | facts.json · `scope.policy.school_start` | `08:30` |
 | 3 | 10校 | facts.json · `schools` | `10` |
@@ -70,7 +70,7 @@
 | 5 | 1.3 | facts.json · `scope.policy.walk_factor` | `1.3` |
 | 5 | 80m/分 | facts.json · `scope.policy.walk_speed_m_min` | `80` |
 | 7 | 18:00 | facts.json · `scope.policy.club_end` | `18:00` |
-| 7 | 18:52 | [SOURCES.md L46](SOURCES.md#maebashi-trip) | `18:52` |
+| 7 | 18:52 | [SOURCES.md L48](SOURCES.md#maebashi-trip) | `18:52` |
 | 7 | 19:00 | facts.json · `example.no_return_by_club_end.8.club_end` | `19:00` |
 | 7 | 11頁 | [資料の参照先](index.html#access) | `11` |
 | 8 | 55件 | facts.json · `checks.tests_passed` | `55` |
@@ -80,21 +80,21 @@
 | 8 | 0 | facts.json · `checks.overflow_390_px` | `0` |
 | 8 | 405ファイル | facts.json · `checks.api_files` | `405` |
 | 9 | 19:00 | facts.json · `example.no_return_by_club_end.8.club_end` | `19:00` |
-| 9 | 18:52 | [SOURCES.md L46](SOURCES.md#maebashi-trip) | `18:52` |
+| 9 | 18:52 | [SOURCES.md L48](SOURCES.md#maebashi-trip) | `18:52` |
 | 9 | 11頁 | [資料の参照先](index.html#access) | `11` |
-| 10 | sha256 | [SOURCES.md L52](SOURCES.md#pin-sha256-field) | `sha256` |
+| 10 | sha256 | [SOURCES.md L54](SOURCES.md#pin-sha256-field) | `sha256` |
 | 10 | 11頁 | [資料の参照先](index.html#access) | `11` |
-| 10 | 4割 | [SOURCES.md L41](SOURCES.md#gtfs-coverage) | `約4割` |
+| 10 | 4割 | [SOURCES.md L43](SOURCES.md#gtfs-coverage) | `約4割` |
 | 10 | 11頁 | [資料の参照先](index.html#access) | `11` |
-| 11 | 4.0 | [SOURCES.md L42](SOURCES.md#cc-by-version) | `4.0` |
+| 11 | 4.0 | [SOURCES.md L44](SOURCES.md#cc-by-version) | `4.0` |
 | 11 | f432a908283b | facts.json · `data_version.gtfs.sha256_prefix` | `f432a908283b` |
 | 11 | 0f820e74848c | facts.json · `data_version.p29.sha256_prefix` | `0f820e74848c` |
 | 11 | 2026-10-01 | facts.json · `feed_period.start` | `2026-10-01` |
 | 11 | 2027-09-30 | facts.json · `feed_period.end` | `2027-09-30` |
 | 11 | 2校 | [既定比較JSON](../site/api/v1/default/001007_06.json) · `18:00.roundtrip` | `2` |
 | 11 | 19:30 | facts.json · `example.no_return_by_club_end.10.club_end` | `19:30` |
-| 11 | 18:52 | [SOURCES.md L46](SOURCES.md#maebashi-trip) | `18:52` |
-| 11 | 19:32 | [SOURCES.md L51](SOURCES.md#prefectural-maebashi-last-trip) | `19:32` |
+| 11 | 18:52 | [SOURCES.md L48](SOURCES.md#maebashi-trip) | `18:52` |
+| 11 | 19:32 | [SOURCES.md L53](SOURCES.md#prefectural-maebashi-last-trip) | `19:32` |
 | 11 | 001007_06 | facts.json · `scope.default_origin_stop_id` | `001007_06` |
 | 11 | D110210000610 | facts.json · `example.school_id` | `D110210000610` |
 | 11 | 2026-12-01 | facts.json · `scope.policy.date` | `2026-12-01` |
@@ -106,7 +106,7 @@
 | 応募欄・実用度 | 582件 | [SOURCES.md L12](SOURCES.md#maebashi-info) | `582件` |
 | 応募欄・実用度 | 2026-12-01 | facts.json · `scope.policy.date` | `2026-12-01` |
 | 応募欄・実用度 | 08:30 | facts.json · `scope.policy.school_start` | `08:30` |
-| 応募欄・実用度 | 6 | [SOURCES.md L50](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
+| 応募欄・実用度 | 6 | [SOURCES.md L52](SOURCES.md#maebashi-north-origin) | `前橋駅北口 6番のりば` |
 | 応募欄・実用度 | 18:00 | facts.json · `example.no_return_by_club_end.4.club_end` | `18:00` |
 | 応募欄・実用度 | 10校 | facts.json · `schools` | `10` |
 | 応募欄・実用度 | 2校 | facts.json · `example.no_return_by_club_end.4.roundtrip_count` | `2` |

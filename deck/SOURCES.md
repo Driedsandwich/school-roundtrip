@@ -25,13 +25,15 @@ Webの閲覧日 2026-12-22。引用は各資料に記載された範囲。調査
 
 | 名 | 実際に読んだ資料と箇所 | 抜き書きと確認内容 | 資料への採否 |
 | --- | --- | --- | --- |
-| 元気な学校 | [公式サイト](https://genkina-gakko.jp/) 冒頭の検索欄 ／ [アーチャレスの制作事例](https://www.archeress.co.jp/cases/genkina-gakko) 学校検索機能の節 | 公式サイトの検索欄は「自宅最寄り駅から探す」。制作事例は「通学時間が短い順に学校が一覧されます」「学校毎に所要時間や乗り換え回数を確認できる」。 | 採用。公式サイトと制作事例で機能を確認。 |
-| 恵那市・高校通学モデルコース | [恵那市の掲載頁](https://www.city.ena.lg.jp/soshikiichiran/machizukurikikakubu/koutsuu/9/11840.html) 中学校区別モデルコース ／ [恵那西地区PDF](https://www.city.ena.lg.jp/material/files/group/43/nishitiku.pdf) 表紙と2頁 | 市の見出しは「バスや鉄道を利用した高校通学のモデルコースを紹介」。案内本文は「中学校区別の高校通学モデルコースを作成しました」。PDFの表紙は「令和8年10月版」。2頁に「登校」「下校」の欄。 | 採用。市の掲載頁と恵那西地区PDFで確認。 |
+| まなびの運賃 | [公開サイト](https://manabi-no-unchin.subara3.workers.dev/) ／ [制作者の README](https://github.com/Subara3/manabi-no-unchin) しくみの節 ／ 推計の処理 `tools/commute.mjs` | READMEは「バスは、GTFS の時刻表で、始業に間に合い放課後に帰れる便を調べる」。画面は行きと帰りの便の時刻と、便が見つからない理由も示す。推計では始業前と放課後の時刻を固定の値で置いている。画面の入力欄は住所・地域・町名の検索などで、時刻を変える欄はない（web/sim.html・sim.js・commute.html・commute.js を2026-12-25に閲覧）。 | 採用。始業と放課後の両方の便を調べる点が近い。 |
+| かえりみち | [制作者の README](https://github.com/munimtechnologies/kaerimichi) なぜ・使い方の節 | 「出発の停留所と行き先（病院・駅・スーパーなど）を選ぶだけで」往復の可否を示す。「目的地での最低滞在」を選べる。帰りの最終に間に合わない区分もある（2026-12-25閲覧）。 | 採用。往復の可否と理由の区分が近い。 |
+| 元気な学校 | [公式サイト](https://genkina-gakko.jp/) 冒頭の検索欄 ／ [アーチャレスの制作事例](https://www.archeress.co.jp/cases/genkina-gakko) 学校検索機能の節 | 公式サイトの検索欄は「自宅最寄り駅から探す」。制作事例は「通学時間が短い順に学校が一覧されます」「学校毎に所要時間や乗り換え回数を確認できる」。 | 閲覧済み。便の往復まで調べるより近い例を表に採用。 |
+| 恵那市・高校通学モデルコース | [恵那市の掲載頁](https://www.city.ena.lg.jp/soshikiichiran/machizukurikikakubu/koutsuu/9/11840.html) 中学校区別モデルコース ／ [恵那西地区PDF](https://www.city.ena.lg.jp/material/files/group/43/nishitiku.pdf) 表紙と2頁 | 市の見出しは「バスや鉄道を利用した高校通学のモデルコースを紹介」。案内本文は「中学校区別の高校通学モデルコースを作成しました」。PDFの表紙は「令和8年10月版」。2頁に「登校」「下校」の欄。 | 閲覧済み。便の往復まで調べるより近い例を表に採用。 |
 | 松本市の高校アクセス研究 | [出版社の書誌・要旨](https://link.springer.com/article/10.1007/s12469-026-00431-3) ／ [著者公開原稿](https://arxiv.org/pdf/2605.09467) 19頁 | Sato・Takami・Paradyの論文は2026年10月22日公開。要旨は “using GTFS data representing both scheduled timetables and actual operating conditions.” 著者原稿は “weighted travel times for the round trips”。 | 採用。要旨でGTFSと遅延、著者原稿で往復の評価を確認。 |
 | 迷わないバスナビ | [UDC公式受賞結果](https://urbandata-challenge.jp/news/udc2025prize) ／ [清水怜一郎の発表PDF](https://busdata.or.jp/document/odd2026/odd2026_05.pdf) 12–14頁 | 受賞結果に「迷わないバスナビ」。作者は「次のバスの時刻と乗り場がすぐわかる」と説明。 | 閲覧済み。学校選びとAI照会により近い4件を採用。 |
 | ハチ公のりものレポート | [長洋平の発表PDF](https://busdata.or.jp/document/odd2026/odd2026_07.pdf) 7頁 | 2026年3月7日の発表。「MCPサーバー経由でClaude APIが、GTFSデータの抽出・集計・分析を自動で実行」。 | 採用。PDFは直接取得して本文を読んだ。 |
 
-指定の9 URLはいずれも本文・要旨・PDFの該当箇所を閲覧できた。恵那西地区と長洋平のPDFはWeb閲覧ツールの取得エラー後、元URLからPDFを取得して確認した。出版社の閲覧範囲は書誌と要旨。
+12月13日に指定した9 URLはいずれも本文・要旨・PDFの該当箇所を閲覧できた。恵那西地区と長洋平のPDFはWeb閲覧ツールの取得エラー後、元URLからPDFを取得して確認した。出版社の閲覧範囲は書誌と要旨。
 
 ## データの出所と展開範囲
 
